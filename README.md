@@ -2,6 +2,10 @@
 
 This is the official source code repository for PxWebApi. PxWeb is a nice web application for dissemination of statistical tables please read more abou it at the official web page on Statistics Sweden web site at [www.scb.se/px-web](https://www.scb.se/px-web).
 
+## Archived
+
+This repository was archived on Aug 13, 2025 and is no longer actively maintained.
+
 ## Current activities
 
 We are currently developing PxWebApi 2.0
