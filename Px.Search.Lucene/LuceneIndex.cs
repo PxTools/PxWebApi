@@ -242,9 +242,8 @@ namespace Px.Search.Lucene
                     {
                         doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, value.MetaId, Field.Store.NO));
                     }
-
                     doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId, Field.Store.NO));
-                }               
+                }
             }
 
             if (!string.IsNullOrWhiteSpace(meta.MainTable))
