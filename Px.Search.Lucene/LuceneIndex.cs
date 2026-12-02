@@ -235,11 +235,16 @@ namespace Px.Search.Lucene
             if (!string.IsNullOrWhiteSpace(meta.MetaId))
             {
                 doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId, Field.Store.NO));
-
+                
                 foreach (var variable in meta.Variables.Where(v => !string.IsNullOrWhiteSpace(v.MetaId)))
                 {
+                    foreach (var value in variable.Values.Where(v => !string.IsNullOrWhiteSpace(v.MetaId)))
+                    {
+                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, value.MetaId, Field.Store.NO));
+                    }
+
                     doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId, Field.Store.NO));
-                }
+                }               
             }
 
             if (!string.IsNullOrWhiteSpace(meta.MainTable))
