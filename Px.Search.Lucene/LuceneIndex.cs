@@ -236,7 +236,7 @@ namespace Px.Search.Lucene
             {
                 doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId, Field.Store.NO));
 
-                foreach (var variable in meta.Variables))
+                foreach (var variable in meta.Variables)
                 {
                     foreach (var value in variable.Values.Where(v => !string.IsNullOrWhiteSpace(v.MetaId)))
                     {
