@@ -232,6 +232,19 @@ namespace Px.Search.Lucene
                 }
             }
 
+            AddMetaIds(doc, meta);
+
+            doc.Add(new StoredField(SearchConstants.SEARCH_AVAILABLE_LANGUAGES, string.Join("|", tbl.Languages)));
+            if (!string.IsNullOrEmpty(meta.Synonyms))
+            {
+                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_SYNONYMS, meta.Synonyms, Field.Store.NO));
+            }
+
+            return doc;
+        }
+
+        private static void AddMetaIds(Document doc, PXMeta meta)
+        {
             if (!string.IsNullOrWhiteSpace(meta.MetaId))
             {
                 doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId, Field.Store.NO));
@@ -243,25 +256,17 @@ namespace Px.Search.Lucene
                         doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, value.MetaId, Field.Store.NO));
                     }
 
-                    if(!string.IsNullOrWhiteSpace(variable.MetaId))
+                    if (!string.IsNullOrWhiteSpace(variable.MetaId))
                     {
                         doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId, Field.Store.NO));
                     }
-                }                
+                }
             }
 
             if (!string.IsNullOrWhiteSpace(meta.MainTable))
             {
                 doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MainTable, Field.Store.NO));
             }
-
-            doc.Add(new StoredField(SearchConstants.SEARCH_AVAILABLE_LANGUAGES, string.Join("|", tbl.Languages)));
-            if (!string.IsNullOrEmpty(meta.Synonyms))
-            {
-                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_SYNONYMS, meta.Synonyms, Field.Store.NO));
-            }
-
-            return doc;
         }
 
         public Document? FindDocument(string tableId)
