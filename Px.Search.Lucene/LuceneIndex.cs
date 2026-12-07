@@ -232,20 +232,7 @@ namespace Px.Search.Lucene
                 }
             }
 
-            if (!string.IsNullOrWhiteSpace(meta.MetaId))
-            {
-                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId, Field.Store.NO));
-
-                foreach (var variable in meta.Variables.Where(v => !string.IsNullOrWhiteSpace(v.MetaId)))
-                {
-                    doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId, Field.Store.NO));
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(meta.MainTable))
-            {
-                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MainTable, Field.Store.NO));
-            }
+            AddMetaIds(doc, meta);
 
             doc.Add(new StoredField(SearchConstants.SEARCH_AVAILABLE_LANGUAGES, string.Join("|", tbl.Languages)));
             if (!string.IsNullOrEmpty(meta.Synonyms))
@@ -254,6 +241,32 @@ namespace Px.Search.Lucene
             }
 
             return doc;
+        }
+
+        private static void AddMetaIds(Document doc, PXMeta meta)
+        {
+            if (!string.IsNullOrWhiteSpace(meta.MetaId))
+            {
+                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId.Replace(";", "\\s"), Field.Store.NO));
+
+                foreach (var variable in meta.Variables)
+                {
+                    foreach (var value in variable.Values.Where(v => !string.IsNullOrWhiteSpace(v.MetaId)))
+                    {
+                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, value.MetaId.Replace(";", "\\s"), Field.Store.NO));
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(variable.MetaId))
+                    {
+                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId.Replace(";", "\\s"), Field.Store.NO));
+                    }
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(meta.MainTable))
+            {
+                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MainTable.Replace(";", "\\s"), Field.Store.NO));
+            }
         }
 
         public Document? FindDocument(string tableId)
