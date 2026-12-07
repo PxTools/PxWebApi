@@ -247,25 +247,25 @@ namespace Px.Search.Lucene
         {
             if (!string.IsNullOrWhiteSpace(meta.MetaId))
             {
-                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId.Replace(";"," "), Field.Store.NO));
+                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MetaId.Replace(";", " "), Field.Store.NO));
 
                 foreach (var variable in meta.Variables)
                 {
                     foreach (var value in variable.Values.Where(v => !string.IsNullOrWhiteSpace(v.MetaId)))
                     {
-                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, value.MetaId.Replace(";"," "), Field.Store.NO));
+                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, value.MetaId.Replace(";", " "), Field.Store.NO));
                     }
 
                     if (!string.IsNullOrWhiteSpace(variable.MetaId))
                     {
-                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId.Replace(";"," "), Field.Store.NO));
+                        doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, variable.MetaId.Replace(";", " "), Field.Store.NO));
                     }
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(meta.MainTable))
             {
-                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MainTable, Field.Store.NO));
+                doc.Add(new TextField(SearchConstants.SEARCH_FIELD_META_ID, meta.MainTable.Replace(";", " "), Field.Store.NO));
             }
         }
 
