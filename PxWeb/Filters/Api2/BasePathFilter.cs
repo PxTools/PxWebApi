@@ -34,18 +34,25 @@ namespace PxWeb.Filters.Api2
         /// <param name="context">FilterContext</param>
         public void Apply(OpenApiDocument swaggerDoc, DocumentFilterContext context)
         {
-            swaggerDoc.Servers.Add(new OpenApiServer() { Url = this.BasePath });
+            if (swaggerDoc.Servers == null)
+            {
+                swaggerDoc.Servers = new List<OpenApiServer>();
+            }
 
-            var pathsToModify = swaggerDoc.Paths.Where(p => p.Key.StartsWith(this.BasePath)).ToList();
+            swaggerDoc.Servers.Add(new OpenApiServer { Url = BasePath });
+
+            if (swaggerDoc.Paths is null)
+            {
+                return;
+            }
+
+            var pathsToModify = swaggerDoc.Paths.Where(p => p.Key.StartsWith(BasePath)).ToList();
 
             foreach (var path in pathsToModify)
             {
-                if (path.Key.StartsWith(this.BasePath))
-                {
-                    string newKey = Regex.Replace(path.Key, $"^{this.BasePath}", string.Empty, RegexOptions.None, TimeSpan.FromMilliseconds(100));
-                    swaggerDoc.Paths.Remove(path.Key);
-                    swaggerDoc.Paths.Add(newKey, path.Value);
-                }
+                var newKey = Regex.Replace(path.Key, $"^{BasePath}", string.Empty, RegexOptions.None, TimeSpan.FromMilliseconds(100));
+                swaggerDoc.Paths.Remove(path.Key);
+                swaggerDoc.Paths.Add(newKey, path.Value);
             }
         }
     }
