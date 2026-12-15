@@ -24,75 +24,79 @@ namespace PxWeb.Filters.Api2
 
             foreach (var par in pars)
             {
-                var openapiParam = operation.Parameters.SingleOrDefault(p => p.Name == par.Name);
+                var openapiParam = operation.Parameters?
+                    .OfType<OpenApiParameter>()
+                    .SingleOrDefault(p => p.Name == par.Name);
+
+                if (openapiParam == null)
+                {
+                    continue;
+                }
 
                 var attributes = ((ControllerParameterDescriptor)par.ParameterDescriptor).ParameterInfo.CustomAttributes.ToList();
-
-                // See https://github.com/domaindrivendev/Swashbuckle.AspNetCore/issues/1147
-                // and https://mikeralphson.github.io/openapi/2017/03/15/openapi3.0.0-rc0
-                // Basically OpenAPI v3 body parameters are split out into RequestBody and the properties have moved to schema
-                if (attributes.Any() && openapiParam != null)
+                if (!attributes.Any())
                 {
-                    // Required - [Required]
-                    var requiredAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RequiredAttribute));
-                    if (requiredAttr != null)
-                    {
-                        openapiParam.Required = true;
-                    }
-
-                    // Regex Pattern [RegularExpression]
-                    var regexAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RegularExpressionAttribute));
-                    if (regexAttr != null)
-                    {
-                        var regex = (string?)regexAttr.ConstructorArguments[0].Value;
-                        openapiParam.Schema.Pattern = regex;
-                    }
-
-                    // String Length [StringLength]
-                    int? minLength = null, maxLength = null;
-                    var stringLengthAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(StringLengthAttribute));
-                    if (stringLengthAttr != null)
-                    {
-                        if (stringLengthAttr.NamedArguments.Count == 1)
-                        {
-                            minLength = (int?)stringLengthAttr.NamedArguments.Single(p => p.MemberName == "MinimumLength").TypedValue.Value;
-                        }
-                        maxLength = (int?)stringLengthAttr.ConstructorArguments[0].Value;
-                    }
-
-                    var minLengthAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(MinLengthAttribute));
-                    if (minLengthAttr != null)
-                    {
-                        minLength = (int?)minLengthAttr.ConstructorArguments[0].Value;
-                    }
-
-                    var maxLengthAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(MaxLengthAttribute));
-                    if (maxLengthAttr != null)
-                    {
-                        maxLength = (int?)maxLengthAttr.ConstructorArguments[0].Value;
-                    }
-
-                    if (minLength != null)
-                    {
-                        openapiParam.Schema.MinLength = minLength;
-                    }
-
-                    if (maxLength != null)
-                    {
-                        openapiParam.Schema.MaxLength = maxLength;
-                    }
-
-                    // Range [Range]
-                    var rangeAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RangeAttribute));
-                    if (rangeAttr != null)
-                    {
-                        var rangeMin = (int?)rangeAttr.ConstructorArguments[0].Value;
-                        var rangeMax = (int?)rangeAttr.ConstructorArguments[1].Value;
-
-                        openapiParam.Schema.MinLength = rangeMin;
-                        openapiParam.Schema.MaxLength = rangeMax;
-                    }
+                    continue;
                 }
+
+                var schema = openapiParam.Schema as OpenApiSchema;
+                if (schema == null)
+                {
+                    schema = new OpenApiSchema();
+                    openapiParam.Schema = schema;
+                }
+
+                // Required - [Required]
+                var requiredAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RequiredAttribute));
+                if (requiredAttr != null)
+                {
+                    openapiParam.Required = true;
+                }
+
+                // Regex Pattern [RegularExpression]
+                var regexAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RegularExpressionAttribute));
+                if (regexAttr != null)
+                {
+                    var regex = (string?)regexAttr.ConstructorArguments[0].Value;
+                    schema.Pattern = regex;
+                }
+
+                // String Length [StringLength]
+                int? minLength = null, maxLength = null;
+                var stringLengthAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(StringLengthAttribute));
+                if (stringLengthAttr != null)
+                {
+                    if (stringLengthAttr.NamedArguments.Count == 1)
+                    {
+                        minLength = (int?)stringLengthAttr.NamedArguments.Single(p => p.MemberName == "MinimumLength").TypedValue.Value;
+                    }
+
+                    maxLength = (int?)stringLengthAttr.ConstructorArguments[0].Value;
+                }
+
+                var minLengthAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(MinLengthAttribute));
+                if (minLengthAttr != null)
+                {
+                    minLength = (int?)minLengthAttr.ConstructorArguments[0].Value;
+                }
+
+                var maxLengthAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(MaxLengthAttribute));
+                if (maxLengthAttr != null)
+                {
+                    maxLength = (int?)maxLengthAttr.ConstructorArguments[0].Value;
+                }
+
+                // Range [Range]
+                // Keep legacy behavior: overwrite min/max values when Range is present.
+                var rangeAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RangeAttribute));
+                if (rangeAttr != null)
+                {
+                    minLength = (int?)rangeAttr.ConstructorArguments[0].Value;
+                    maxLength = (int?)rangeAttr.ConstructorArguments[1].Value;
+                }
+
+                if (minLength != null) schema.MinLength = minLength;
+                if (maxLength != null) schema.MaxLength = maxLength;
             }
         }
 
