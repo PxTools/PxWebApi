@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// API configuration
     /// </summary>
@@ -31,7 +33,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The version of the API spesification</value>
         [Required]
-        [DataMember(Name="apiVersion", EmitDefaultValue=false)]
+        [DataMember(Name = "apiVersion", EmitDefaultValue = false)]
         public string ApiVersion { get; set; }
 
         /// <summary>
@@ -39,7 +41,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The version of the API implementation</value>
         [Required]
-        [DataMember(Name="appVersion", EmitDefaultValue=false)]
+        [DataMember(Name = "appVersion", EmitDefaultValue = false)]
         public string AppVersion { get; set; }
 
         /// <summary>
@@ -47,7 +49,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>A list of language that exists for the data.</value>
         [Required]
-        [DataMember(Name="languages", EmitDefaultValue=false)]
+        [DataMember(Name = "languages", EmitDefaultValue = false)]
         public List<Language> Languages { get; set; }
 
         /// <summary>
@@ -55,7 +57,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The id of the language that is the default language.</value>
         [Required]
-        [DataMember(Name="defaultLanguage", EmitDefaultValue=false)]
+        [DataMember(Name = "defaultLanguage", EmitDefaultValue = false)]
         public string DefaultLanguage { get; set; }
 
         /// <summary>
@@ -63,7 +65,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>A threshold of how many datacells that can be fetched in a single API call</value>
         [Required]
-        [DataMember(Name="maxDataCells", EmitDefaultValue=true)]
+        [DataMember(Name = "maxDataCells", EmitDefaultValue = true)]
         public int MaxDataCells { get; set; }
 
         /// <summary>
@@ -71,7 +73,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The maximum number of call to the API for a time window indicated by timeWindow.</value>
         [Required]
-        [DataMember(Name="maxCallsPerTimeWindow", EmitDefaultValue=true)]
+        [DataMember(Name = "maxCallsPerTimeWindow", EmitDefaultValue = true)]
         public int MaxCallsPerTimeWindow { get; set; }
 
         /// <summary>
@@ -79,7 +81,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The time window restricting how many call that can be done. Note that this time window is for fetching data from the API and that different endpoints might have different limits.</value>
         [Required]
-        [DataMember(Name="timeWindow", EmitDefaultValue=true)]
+        [DataMember(Name = "timeWindow", EmitDefaultValue = true)]
         public int TimeWindow { get; set; }
 
         /// <summary>
@@ -87,14 +89,14 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The license that the data is provided.</value>
         [Required]
-        [DataMember(Name="license", EmitDefaultValue=false)]
+        [DataMember(Name = "license", EmitDefaultValue = false)]
         public string License { get; set; }
 
         /// <summary>
         /// A list of how the data should be cite for diffrent languages.
         /// </summary>
         /// <value>A list of how the data should be cite for diffrent languages.</value>
-        [DataMember(Name="sourceReferences", EmitDefaultValue=false)]
+        [DataMember(Name = "sourceReferences", EmitDefaultValue = false)]
         public List<SourceReference> SourceReferences { get; set; }
 
         /// <summary>
@@ -102,7 +104,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The default data format to used when no format is specified in the request.</value>
         [Required]
-        [DataMember(Name="defaultDataFormat", EmitDefaultValue=false)]
+        [DataMember(Name = "defaultDataFormat", EmitDefaultValue = false)]
         public string DefaultDataFormat { get; set; }
 
         /// <summary>
@@ -110,14 +112,14 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>List of available data formts for fetching data in.</value>
         [Required]
-        [DataMember(Name="dataFormats", EmitDefaultValue=false)]
+        [DataMember(Name = "dataFormats", EmitDefaultValue = false)]
         public List<string> DataFormats { get; set; }
 
         /// <summary>
         /// A list of features for the API
         /// </summary>
         /// <value>A list of features for the API</value>
-        [DataMember(Name="features", EmitDefaultValue=false)]
+        [DataMember(Name = "features", EmitDefaultValue = false)]
         public List<ApiFeature> Features { get; set; }
 
         /// <summary>
@@ -175,65 +177,65 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     ApiVersion == other.ApiVersion ||
                     ApiVersion != null &&
                     ApiVersion.Equals(other.ApiVersion)
-                ) && 
+                ) &&
                 (
                     AppVersion == other.AppVersion ||
                     AppVersion != null &&
                     AppVersion.Equals(other.AppVersion)
-                ) && 
+                ) &&
                 (
                     Languages == other.Languages ||
                     Languages != null &&
                     other.Languages != null &&
                     Languages.SequenceEqual(other.Languages)
-                ) && 
+                ) &&
                 (
                     DefaultLanguage == other.DefaultLanguage ||
                     DefaultLanguage != null &&
                     DefaultLanguage.Equals(other.DefaultLanguage)
-                ) && 
+                ) &&
                 (
                     MaxDataCells == other.MaxDataCells ||
-                    
+
                     MaxDataCells.Equals(other.MaxDataCells)
-                ) && 
+                ) &&
                 (
                     MaxCallsPerTimeWindow == other.MaxCallsPerTimeWindow ||
-                    
+
                     MaxCallsPerTimeWindow.Equals(other.MaxCallsPerTimeWindow)
-                ) && 
+                ) &&
                 (
                     TimeWindow == other.TimeWindow ||
-                    
+
                     TimeWindow.Equals(other.TimeWindow)
-                ) && 
+                ) &&
                 (
                     License == other.License ||
                     License != null &&
                     License.Equals(other.License)
-                ) && 
+                ) &&
                 (
                     SourceReferences == other.SourceReferences ||
                     SourceReferences != null &&
                     other.SourceReferences != null &&
                     SourceReferences.SequenceEqual(other.SourceReferences)
-                ) && 
+                ) &&
                 (
                     DefaultDataFormat == other.DefaultDataFormat ||
                     DefaultDataFormat != null &&
                     DefaultDataFormat.Equals(other.DefaultDataFormat)
-                ) && 
+                ) &&
                 (
                     DataFormats == other.DataFormats ||
                     DataFormats != null &&
                     other.DataFormats != null &&
                     DataFormats.SequenceEqual(other.DataFormats)
-                ) && 
+                ) &&
                 (
                     Features == other.Features ||
                     Features != null &&
@@ -252,36 +254,36 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (ApiVersion != null)
+                if (ApiVersion != null)
                     hashCode = hashCode * 59 + ApiVersion.GetHashCode();
-                    if (AppVersion != null)
+                if (AppVersion != null)
                     hashCode = hashCode * 59 + AppVersion.GetHashCode();
-                    if (Languages != null)
+                if (Languages != null)
                     hashCode = hashCode * 59 + Languages.GetHashCode();
-                    if (DefaultLanguage != null)
+                if (DefaultLanguage != null)
                     hashCode = hashCode * 59 + DefaultLanguage.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + MaxDataCells.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + MaxCallsPerTimeWindow.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + TimeWindow.GetHashCode();
-                    if (License != null)
+
+                hashCode = hashCode * 59 + MaxDataCells.GetHashCode();
+
+                hashCode = hashCode * 59 + MaxCallsPerTimeWindow.GetHashCode();
+
+                hashCode = hashCode * 59 + TimeWindow.GetHashCode();
+                if (License != null)
                     hashCode = hashCode * 59 + License.GetHashCode();
-                    if (SourceReferences != null)
+                if (SourceReferences != null)
                     hashCode = hashCode * 59 + SourceReferences.GetHashCode();
-                    if (DefaultDataFormat != null)
+                if (DefaultDataFormat != null)
                     hashCode = hashCode * 59 + DefaultDataFormat.GetHashCode();
-                    if (DataFormats != null)
+                if (DataFormats != null)
                     hashCode = hashCode * 59 + DataFormats.GetHashCode();
-                    if (Features != null)
+                if (Features != null)
                     hashCode = hashCode * 59 + Features.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(ConfigResponse left, ConfigResponse right)
         {
@@ -293,7 +295,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,13 +32,13 @@ namespace PxWeb.Api2.Server.Models
         /// Gets or Sets Selection
         /// </summary>
         [Required]
-        [DataMember(Name="selection", EmitDefaultValue=false)]
+        [DataMember(Name = "selection", EmitDefaultValue = false)]
         public List<VariableSelection> Selection { get; set; }
 
         /// <summary>
         /// Gets or Sets Placement
         /// </summary>
-        [DataMember(Name="placement", EmitDefaultValue=false)]
+        [DataMember(Name = "placement", EmitDefaultValue = false)]
         public VariablePlacementType? Placement { get; set; }
 
         /// <summary>
@@ -84,13 +86,13 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Selection == other.Selection ||
                     Selection != null &&
                     other.Selection != null &&
                     Selection.SequenceEqual(other.Selection)
-                ) && 
+                ) &&
                 (
                     Placement == other.Placement ||
                     Placement != null &&
@@ -108,16 +110,16 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Selection != null)
+                if (Selection != null)
                     hashCode = hashCode * 59 + Selection.GetHashCode();
-                    if (Placement != null)
+                if (Placement != null)
                     hashCode = hashCode * 59 + Placement.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(VariablesSelection left, VariablesSelection right)
         {
@@ -129,7 +131,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

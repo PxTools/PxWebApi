@@ -43,7 +43,7 @@ namespace UnitTests.JsonStat2
             var expectedUpdateFrequency = "Every two months";
             var actualUpdateFrequency = jsonstat2AsJObjectBE0101A1["extension"]["px"]["updateFrequency"];
 
-            Assert.AreEqual(expectedUpdateFrequency, actualUpdateFrequency);
+            Assert.AreSequenceEqual(expectedUpdateFrequency, actualUpdateFrequency);
         }
 
         [TestMethod]
@@ -53,17 +53,17 @@ namespace UnitTests.JsonStat2
             var expectedPriceType = "Fixed";
             var actualPriceType = jsonstat2AsJObjectBE0101A1["dimension"]["ContentsCode"]["extension"]["priceType"]["EliminatedValue"];
 
-            Assert.AreEqual(expectedPriceType, actualPriceType);
+            Assert.AreSequenceEqual(expectedPriceType, actualPriceType);
 
             expectedPriceType = "Current";
             actualPriceType = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["priceType"]["KOSmenn0000"];
 
-            Assert.AreEqual(expectedPriceType, actualPriceType);
+            Assert.AreSequenceEqual(expectedPriceType, actualPriceType);
 
             expectedPriceType = "NotApplicable";
             actualPriceType = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["priceType"]["KOSfolkemengde0000"];
 
-            Assert.AreEqual(expectedPriceType, actualPriceType);
+            Assert.AreSequenceEqual(expectedPriceType, actualPriceType);
         }
 
         [TestMethod]
@@ -73,22 +73,22 @@ namespace UnitTests.JsonStat2
             var expectedAdjustement = "SesOnly";
             var actualAdjustment = jsonstat2AsJObjectBE0101A1["dimension"]["ContentsCode"]["extension"]["adjustment"]["EliminatedValue"];
 
-            Assert.AreEqual(expectedAdjustement, actualAdjustment);
+            Assert.AreSequenceEqual(expectedAdjustement, actualAdjustment);
 
             expectedAdjustement = "None";
             actualAdjustment = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["adjustment"]["KOSfolkemengde0000"];
 
-            Assert.AreEqual(expectedAdjustement, actualAdjustment);
+            Assert.AreSequenceEqual(expectedAdjustement, actualAdjustment);
 
             expectedAdjustement = "WorkAndSes";
             actualAdjustment = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["adjustment"]["KOSkvinne0000"];
 
-            Assert.AreEqual(expectedAdjustement, actualAdjustment);
+            Assert.AreSequenceEqual(expectedAdjustement, actualAdjustment);
 
             expectedAdjustement = "WorkOnly";
             actualAdjustment = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["adjustment"]["KOSmenn0000"];
 
-            Assert.AreEqual(expectedAdjustement, actualAdjustment);
+            Assert.AreSequenceEqual(expectedAdjustement, actualAdjustment);
         }
 
         [TestMethod]
@@ -98,22 +98,22 @@ namespace UnitTests.JsonStat2
             var expectedType = "Stock";
             var actualType = jsonstat2AsJObjectBE0101A1["dimension"]["ContentsCode"]["extension"]["measuringType"]["EliminatedValue"];
 
-            Assert.AreEqual(expectedType, actualType);
+            Assert.AreSequenceEqual(expectedType, actualType);
 
             expectedType = "Flow";
             actualType = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["measuringType"]["KOSmenn0000"];
 
-            Assert.AreEqual(expectedType, actualType);
+            Assert.AreSequenceEqual(expectedType, actualType);
 
             expectedType = "Average";
             actualType = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["measuringType"]["KOSkvinne0000"];
 
-            Assert.AreEqual(expectedType, actualType);
+            Assert.AreSequenceEqual(expectedType, actualType);
 
             expectedType = "Other";
             actualType = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["measuringType"]["KOSfolkemengde0000"];
 
-            Assert.AreEqual(expectedType, actualType);
+            Assert.AreSequenceEqual(expectedType, actualType);
         }
 
         [TestMethod]
@@ -123,12 +123,12 @@ namespace UnitTests.JsonStat2
             var expectedBaseperiod = "This is a BASEPERIOD";
             var actualBasePeriod = jsonstat2AsJObjectBE0101A1["dimension"]["ContentsCode"]["extension"]["basePeriod"]["EliminatedValue"];
 
-            Assert.AreEqual(expectedBaseperiod, actualBasePeriod);
+            Assert.AreSequenceEqual(expectedBaseperiod, actualBasePeriod);
 
             expectedBaseperiod = "Dummy baseperiod";
             actualBasePeriod = jsonstat2AsJObjectMultiContent["dimension"]["ContentsCode"]["extension"]["basePeriod"]["KOSmenn0000"];
 
-            Assert.AreEqual(expectedBaseperiod, actualBasePeriod);
+            Assert.AreSequenceEqual(expectedBaseperiod, actualBasePeriod);
         }
 
         [TestMethod]

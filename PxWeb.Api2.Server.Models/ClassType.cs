@@ -9,30 +9,32 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
+    /// <summary>
+    /// Is always dataset
+    /// </summary>
+    /// <value>Is always dataset</value>
+    [TypeConverter(typeof(CustomEnumConverter<ClassType>))]
+    [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum ClassType
+    {
+
         /// <summary>
-        /// Is always dataset
+        /// Enum DatasetEnum for dataset
         /// </summary>
-        /// <value>Is always dataset</value>
-        [TypeConverter(typeof(CustomEnumConverter<ClassType>))]
-        [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-        public enum ClassType
-        {
-            
-            /// <summary>
-            /// Enum DatasetEnum for dataset
-            /// </summary>
-            [EnumMember(Value = "dataset")]
-            DatasetEnum = 1
-        }
+        [EnumMember(Value = "dataset")]
+        DatasetEnum = 1
+    }
 }

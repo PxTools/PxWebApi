@@ -9,54 +9,56 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
+    /// <summary>
+    /// Indicates the time scale for the variable.
+    /// </summary>
+    /// <value>Indicates the time scale for the variable.</value>
+    [TypeConverter(typeof(CustomEnumConverter<TimeUnit>))]
+    [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum TimeUnit
+    {
+
         /// <summary>
-        /// Indicates the time scale for the variable.
+        /// Enum AnnualEnum for Annual
         /// </summary>
-        /// <value>Indicates the time scale for the variable.</value>
-        [TypeConverter(typeof(CustomEnumConverter<TimeUnit>))]
-        [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-        public enum TimeUnit
-        {
-            
-            /// <summary>
-            /// Enum AnnualEnum for Annual
-            /// </summary>
-            [EnumMember(Value = "Annual")]
-            AnnualEnum = 1,
-            
-            /// <summary>
-            /// Enum QuarterlyEnum for Quarterly
-            /// </summary>
-            [EnumMember(Value = "Quarterly")]
-            QuarterlyEnum = 2,
-            
-            /// <summary>
-            /// Enum MonthlyEnum for Monthly
-            /// </summary>
-            [EnumMember(Value = "Monthly")]
-            MonthlyEnum = 3,
-            
-            /// <summary>
-            /// Enum WeeklyEnum for Weekly
-            /// </summary>
-            [EnumMember(Value = "Weekly")]
-            WeeklyEnum = 4,
-            
-            /// <summary>
-            /// Enum OtherEnum for Other
-            /// </summary>
-            [EnumMember(Value = "Other")]
-            OtherEnum = 5
-        }
+        [EnumMember(Value = "Annual")]
+        AnnualEnum = 1,
+
+        /// <summary>
+        /// Enum QuarterlyEnum for Quarterly
+        /// </summary>
+        [EnumMember(Value = "Quarterly")]
+        QuarterlyEnum = 2,
+
+        /// <summary>
+        /// Enum MonthlyEnum for Monthly
+        /// </summary>
+        [EnumMember(Value = "Monthly")]
+        MonthlyEnum = 3,
+
+        /// <summary>
+        /// Enum WeeklyEnum for Weekly
+        /// </summary>
+        [EnumMember(Value = "Weekly")]
+        WeeklyEnum = 4,
+
+        /// <summary>
+        /// Enum OtherEnum for Other
+        /// </summary>
+        [EnumMember(Value = "Other")]
+        OtherEnum = 5
+    }
 }

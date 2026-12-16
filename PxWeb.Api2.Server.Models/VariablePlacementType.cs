@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,14 +32,14 @@ namespace PxWeb.Api2.Server.Models
         /// List of variables that should be placed in the heading in the resulting data
         /// </summary>
         /// <value>List of variables that should be placed in the heading in the resulting data</value>
-        [DataMember(Name="heading", EmitDefaultValue=false)]
+        [DataMember(Name = "heading", EmitDefaultValue = false)]
         public List<string> Heading { get; set; }
 
         /// <summary>
         /// List of variables that should be placed in the stub in the resulting data
         /// </summary>
         /// <value>List of variables that should be placed in the stub in the resulting data</value>
-        [DataMember(Name="stub", EmitDefaultValue=false)]
+        [DataMember(Name = "stub", EmitDefaultValue = false)]
         public List<string> Stub { get; set; }
 
         /// <summary>
@@ -85,13 +87,13 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Heading == other.Heading ||
                     Heading != null &&
                     other.Heading != null &&
                     Heading.SequenceEqual(other.Heading)
-                ) && 
+                ) &&
                 (
                     Stub == other.Stub ||
                     Stub != null &&
@@ -110,16 +112,16 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Heading != null)
+                if (Heading != null)
                     hashCode = hashCode * 59 + Heading.GetHashCode();
-                    if (Stub != null)
+                if (Stub != null)
                     hashCode = hashCode * 59 + Stub.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(VariablePlacementType left, VariablePlacementType right)
         {
@@ -131,7 +133,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

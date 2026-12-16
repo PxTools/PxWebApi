@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// A link to something outside the dataset. Created from PX keyword [META-ID](https://github.com/PxTools/PxFileFormat/blob/main/keywords/META-ID.md)
     /// </summary>
@@ -30,7 +32,7 @@ namespace PxWeb.Api2.Server.Models
         /// Gets or Sets Extension
         /// </summary>
         [Required]
-        [DataMember(Name="extension", EmitDefaultValue=false)]
+        [DataMember(Name = "extension", EmitDefaultValue = false)]
         public RelatedLinkExtension Extension { get; set; }
 
         /// <summary>
@@ -38,7 +40,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>Specification on json-stat.org -&gt; [here](https://json-stat.org/full/#href)</value>
         [Required]
-        [DataMember(Name="href", EmitDefaultValue=false)]
+        [DataMember(Name = "href", EmitDefaultValue = false)]
         public string Href { get; set; }
 
         /// <summary>
@@ -46,7 +48,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>Specification on json-stat.org -&gt; [here](https://json-stat.org/full/#label)</value>
         [Required]
-        [DataMember(Name="label", EmitDefaultValue=false)]
+        [DataMember(Name = "label", EmitDefaultValue = false)]
         public string Label { get; set; }
 
         /// <summary>
@@ -55,7 +57,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>Content-Type</value>
         /* <example>text/html</example> */
         [Required]
-        [DataMember(Name="type", EmitDefaultValue=false)]
+        [DataMember(Name = "type", EmitDefaultValue = false)]
         public string Type { get; set; }
 
         /// <summary>
@@ -105,22 +107,22 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Extension == other.Extension ||
                     Extension != null &&
                     Extension.Equals(other.Extension)
-                ) && 
+                ) &&
                 (
                     Href == other.Href ||
                     Href != null &&
                     Href.Equals(other.Href)
-                ) && 
+                ) &&
                 (
                     Label == other.Label ||
                     Label != null &&
                     Label.Equals(other.Label)
-                ) && 
+                ) &&
                 (
                     Type == other.Type ||
                     Type != null &&
@@ -138,20 +140,20 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Extension != null)
+                if (Extension != null)
                     hashCode = hashCode * 59 + Extension.GetHashCode();
-                    if (Href != null)
+                if (Href != null)
                     hashCode = hashCode * 59 + Href.GetHashCode();
-                    if (Label != null)
+                if (Label != null)
                     hashCode = hashCode * 59 + Label.GetHashCode();
-                    if (Type != null)
+                if (Type != null)
                     hashCode = hashCode * 59 + Type.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(RelatedLink left, RelatedLink right)
         {
@@ -163,7 +165,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,13 +32,13 @@ namespace PxWeb.Api2.Server.Models
         /// Gets or Sets Selection
         /// </summary>
         [Required]
-        [DataMember(Name="selection", EmitDefaultValue=false)]
+        [DataMember(Name = "selection", EmitDefaultValue = false)]
         public List<VariableSelection> Selection { get; set; }
 
         /// <summary>
         /// Gets or Sets Placement
         /// </summary>
-        [DataMember(Name="placement", EmitDefaultValue=false)]
+        [DataMember(Name = "placement", EmitDefaultValue = false)]
         public VariablePlacementType? Placement { get; set; }
 
         /// <summary>
@@ -45,14 +47,14 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The language code for the language used in this response</value>
         /* <example>sv</example> */
         [Required]
-        [DataMember(Name="language", EmitDefaultValue=false)]
+        [DataMember(Name = "language", EmitDefaultValue = false)]
         public string Language { get; set; }
 
         /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [Required]
-        [DataMember(Name="links", EmitDefaultValue=false)]
+        [DataMember(Name = "links", EmitDefaultValue = false)]
         public List<Link> Links { get; set; }
 
         /// <summary>
@@ -102,23 +104,23 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Selection == other.Selection ||
                     Selection != null &&
                     other.Selection != null &&
                     Selection.SequenceEqual(other.Selection)
-                ) && 
+                ) &&
                 (
                     Placement == other.Placement ||
                     Placement != null &&
                     Placement.Equals(other.Placement)
-                ) && 
+                ) &&
                 (
                     Language == other.Language ||
                     Language != null &&
                     Language.Equals(other.Language)
-                ) && 
+                ) &&
                 (
                     Links == other.Links ||
                     Links != null &&
@@ -137,20 +139,20 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Selection != null)
+                if (Selection != null)
                     hashCode = hashCode * 59 + Selection.GetHashCode();
-                    if (Placement != null)
+                if (Placement != null)
                     hashCode = hashCode * 59 + Placement.GetHashCode();
-                    if (Language != null)
+                if (Language != null)
                     hashCode = hashCode * 59 + Language.GetHashCode();
-                    if (Links != null)
+                if (Links != null)
                     hashCode = hashCode * 59 + Links.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(SelectionResponse left, SelectionResponse right)
         {
@@ -162,7 +164,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

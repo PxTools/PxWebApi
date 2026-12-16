@@ -11,22 +11,25 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
-using Swashbuckle.AspNetCore.Annotations;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.Mvc;
+
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
+using Swashbuckle.AspNetCore.Annotations;
+using Swashbuckle.AspNetCore.SwaggerGen;
+
 namespace PxWeb.Api2.Server.Controllers
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
     [ApiController]
     public abstract class CodelistsApiController : ControllerBase
-    { 
+    {
         /// <summary>
         /// Get codelist by {id}.
         /// </summary>
@@ -44,6 +47,6 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetCodelistById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public abstract IActionResult GetCodelistById([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang);
     }
 }

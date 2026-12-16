@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -32,14 +34,14 @@ namespace PxWeb.Api2.Server.Models
         /// <value>What type of information is the link to ( e.g. about-statistics, statistics-homepage, definition). Like the IANA relations, but for px.</value>
         /* <example>definitions</example> */
         [Required]
-        [DataMember(Name="relation", EmitDefaultValue=false)]
+        [DataMember(Name = "relation", EmitDefaultValue = false)]
         public string Relation { get; set; }
 
         /// <summary>
         /// Non-null if the link applies to a spesific category. (Typically each contents variable has it own definition, in these cases category holds the contents variable.)
         /// </summary>
         /// <value>Non-null if the link applies to a spesific category. (Typically each contents variable has it own definition, in these cases category holds the contents variable.)</value>
-        [DataMember(Name="category", EmitDefaultValue=true)]
+        [DataMember(Name = "category", EmitDefaultValue = true)]
         public string? Category { get; set; }
 
         /// <summary>
@@ -48,7 +50,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>Metaid that was the source when creating this Link</value>
         /* <example>urn:ssb:classification:klass:7</example> */
         [Required]
-        [DataMember(Name="metaid", EmitDefaultValue=false)]
+        [DataMember(Name = "metaid", EmitDefaultValue = false)]
         public string Metaid { get; set; }
 
         /// <summary>
@@ -97,17 +99,17 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Relation == other.Relation ||
                     Relation != null &&
                     Relation.Equals(other.Relation)
-                ) && 
+                ) &&
                 (
                     Category == other.Category ||
                     Category != null &&
                     Category.Equals(other.Category)
-                ) && 
+                ) &&
                 (
                     Metaid == other.Metaid ||
                     Metaid != null &&
@@ -125,18 +127,18 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Relation != null)
+                if (Relation != null)
                     hashCode = hashCode * 59 + Relation.GetHashCode();
-                    if (Category != null)
+                if (Category != null)
                     hashCode = hashCode * 59 + Category.GetHashCode();
-                    if (Metaid != null)
+                if (Metaid != null)
                     hashCode = hashCode * 59 + Metaid.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(RelatedLinkExtension left, RelatedLinkExtension right)
         {
@@ -148,7 +150,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

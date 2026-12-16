@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -32,7 +34,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The identiyer for the codelist</value>
         /* <example>agg_RegionNUTS2_2008</example> */
         [Required]
-        [DataMember(Name="id", EmitDefaultValue=false)]
+        [DataMember(Name = "id", EmitDefaultValue = false)]
         public string Id { get; set; }
 
         /// <summary>
@@ -41,7 +43,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The textual name  for the codelist.</value>
         /* <example>NUTS2 fr.o.m 2008</example> */
         [Required]
-        [DataMember(Name="label", EmitDefaultValue=false)]
+        [DataMember(Name = "label", EmitDefaultValue = false)]
         public string Label { get; set; }
 
         /// <summary>
@@ -50,7 +52,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The language code for the language used in this response</value>
         /* <example>sv</example> */
         [Required]
-        [DataMember(Name="language", EmitDefaultValue=false)]
+        [DataMember(Name = "language", EmitDefaultValue = false)]
         public string Language { get; set; }
 
         /// <summary>
@@ -58,42 +60,42 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The languages that the codelist is available in</value>
         [Required]
-        [DataMember(Name="languages", EmitDefaultValue=false)]
+        [DataMember(Name = "languages", EmitDefaultValue = false)]
         public List<string> Languages { get; set; }
 
         /// <summary>
         /// If the codelist is eliminatable
         /// </summary>
         /// <value>If the codelist is eliminatable</value>
-        [DataMember(Name="elimination", EmitDefaultValue=true)]
+        [DataMember(Name = "elimination", EmitDefaultValue = true)]
         public bool? Elimination { get; set; } = false;
 
         /// <summary>
         /// The value code that should be used for elimination. If not set the variable will be eliminated by summing up all values.
         /// </summary>
         /// <value>The value code that should be used for elimination. If not set the variable will be eliminated by summing up all values.</value>
-        [DataMember(Name="eliminationValueCode", EmitDefaultValue=false)]
+        [DataMember(Name = "eliminationValueCode", EmitDefaultValue = false)]
         public string? EliminationValueCode { get; set; }
 
         /// <summary>
         /// Gets or Sets Type
         /// </summary>
         [Required]
-        [DataMember(Name="type", EmitDefaultValue=true)]
+        [DataMember(Name = "type", EmitDefaultValue = true)]
         public CodelistType Type { get; set; }
 
         /// <summary>
         /// Gets or Sets Values
         /// </summary>
         [Required]
-        [DataMember(Name="values", EmitDefaultValue=false)]
+        [DataMember(Name = "values", EmitDefaultValue = false)]
         public List<ValueMap> Values { get; set; }
 
         /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [Required]
-        [DataMember(Name="links", EmitDefaultValue=false)]
+        [DataMember(Name = "links", EmitDefaultValue = false)]
         public List<Link> Links { get; set; }
 
         /// <summary>
@@ -148,49 +150,49 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Id == other.Id ||
                     Id != null &&
                     Id.Equals(other.Id)
-                ) && 
+                ) &&
                 (
                     Label == other.Label ||
                     Label != null &&
                     Label.Equals(other.Label)
-                ) && 
+                ) &&
                 (
                     Language == other.Language ||
                     Language != null &&
                     Language.Equals(other.Language)
-                ) && 
+                ) &&
                 (
                     Languages == other.Languages ||
                     Languages != null &&
                     other.Languages != null &&
                     Languages.SequenceEqual(other.Languages)
-                ) && 
+                ) &&
                 (
                     Elimination == other.Elimination ||
-                    
+
                     Elimination.Equals(other.Elimination)
-                ) && 
+                ) &&
                 (
                     EliminationValueCode == other.EliminationValueCode ||
                     EliminationValueCode != null &&
                     EliminationValueCode.Equals(other.EliminationValueCode)
-                ) && 
+                ) &&
                 (
                     Type == other.Type ||
-                    
+
                     Type.Equals(other.Type)
-                ) && 
+                ) &&
                 (
                     Values == other.Values ||
                     Values != null &&
                     other.Values != null &&
                     Values.SequenceEqual(other.Values)
-                ) && 
+                ) &&
                 (
                     Links == other.Links ||
                     Links != null &&
@@ -209,30 +211,30 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Id != null)
+                if (Id != null)
                     hashCode = hashCode * 59 + Id.GetHashCode();
-                    if (Label != null)
+                if (Label != null)
                     hashCode = hashCode * 59 + Label.GetHashCode();
-                    if (Language != null)
+                if (Language != null)
                     hashCode = hashCode * 59 + Language.GetHashCode();
-                    if (Languages != null)
+                if (Languages != null)
                     hashCode = hashCode * 59 + Languages.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + Elimination.GetHashCode();
-                    if (EliminationValueCode != null)
+
+                hashCode = hashCode * 59 + Elimination.GetHashCode();
+                if (EliminationValueCode != null)
                     hashCode = hashCode * 59 + EliminationValueCode.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + Type.GetHashCode();
-                    if (Values != null)
+
+                hashCode = hashCode * 59 + Type.GetHashCode();
+                if (Values != null)
                     hashCode = hashCode * 59 + Values.GetHashCode();
-                    if (Links != null)
+                if (Links != null)
                     hashCode = hashCode * 59 + Links.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(CodelistResponse left, CodelistResponse right)
         {
@@ -244,7 +246,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,28 +32,28 @@ namespace PxWeb.Api2.Server.Models
         /// Gets or Sets Name
         /// </summary>
         /* <example>Inga Svensson</example> */
-        [DataMember(Name="name", EmitDefaultValue=false)]
+        [DataMember(Name = "name", EmitDefaultValue = false)]
         public string? Name { get; set; }
 
         /// <summary>
         /// Gets or Sets Organization
         /// </summary>
         /* <example>Statistics Sweden</example> */
-        [DataMember(Name="organization", EmitDefaultValue=false)]
+        [DataMember(Name = "organization", EmitDefaultValue = false)]
         public string? Organization { get; set; }
 
         /// <summary>
         /// Gets or Sets Phone
         /// </summary>
         /* <example>+46101111111</example> */
-        [DataMember(Name="phone", EmitDefaultValue=false)]
+        [DataMember(Name = "phone", EmitDefaultValue = false)]
         public string? Phone { get; set; }
 
         /// <summary>
         /// Gets or Sets Mail
         /// </summary>
         /* <example>testmail@testmail.com</example> */
-        [DataMember(Name="mail", EmitDefaultValue=false)]
+        [DataMember(Name = "mail", EmitDefaultValue = false)]
         public string? Mail { get; set; }
 
         /// <summary>
@@ -59,7 +61,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>Raw contact information for compatability with PX files</value>
         [Required]
-        [DataMember(Name="raw", EmitDefaultValue=false)]
+        [DataMember(Name = "raw", EmitDefaultValue = false)]
         public string Raw { get; set; }
 
         /// <summary>
@@ -110,27 +112,27 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Name == other.Name ||
                     Name != null &&
                     Name.Equals(other.Name)
-                ) && 
+                ) &&
                 (
                     Organization == other.Organization ||
                     Organization != null &&
                     Organization.Equals(other.Organization)
-                ) && 
+                ) &&
                 (
                     Phone == other.Phone ||
                     Phone != null &&
                     Phone.Equals(other.Phone)
-                ) && 
+                ) &&
                 (
                     Mail == other.Mail ||
                     Mail != null &&
                     Mail.Equals(other.Mail)
-                ) && 
+                ) &&
                 (
                     Raw == other.Raw ||
                     Raw != null &&
@@ -148,22 +150,22 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Name != null)
+                if (Name != null)
                     hashCode = hashCode * 59 + Name.GetHashCode();
-                    if (Organization != null)
+                if (Organization != null)
                     hashCode = hashCode * 59 + Organization.GetHashCode();
-                    if (Phone != null)
+                if (Phone != null)
                     hashCode = hashCode * 59 + Phone.GetHashCode();
-                    if (Mail != null)
+                if (Mail != null)
                     hashCode = hashCode * 59 + Mail.GetHashCode();
-                    if (Raw != null)
+                if (Raw != null)
                     hashCode = hashCode * 59 + Raw.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(Contact left, Contact right)
         {
@@ -175,7 +177,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

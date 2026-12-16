@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// Table item
     /// </summary>
@@ -30,7 +32,7 @@ namespace PxWeb.Api2.Server.Models
         /// Gets or Sets Id
         /// </summary>
         [Required]
-        [DataMember(Name="id", EmitDefaultValue=false)]
+        [DataMember(Name = "id", EmitDefaultValue = false)]
         public string Id { get; set; }
 
         /// <summary>
@@ -38,27 +40,27 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>Display text</value>
         [Required]
-        [DataMember(Name="label", EmitDefaultValue=true)]
+        [DataMember(Name = "label", EmitDefaultValue = true)]
         public string? Label { get; set; }
 
         /// <summary>
         /// Longer text describing node.
         /// </summary>
         /// <value>Longer text describing node.</value>
-        [DataMember(Name="description", EmitDefaultValue=true)]
+        [DataMember(Name = "description", EmitDefaultValue = true)]
         public string? Description { get; set; }
 
         /// <summary>
         /// String for sorting the contents in folder
         /// </summary>
         /// <value>String for sorting the contents in folder</value>
-        [DataMember(Name="sortCode", EmitDefaultValue=false)]
+        [DataMember(Name = "sortCode", EmitDefaultValue = false)]
         public string? SortCode { get; set; }
 
         /// <summary>
         /// Gets or Sets Tags
         /// </summary>
-        [DataMember(Name="tags", EmitDefaultValue=false)]
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
         public List<string> Tags { get; set; }
 
         /// <summary>
@@ -67,7 +69,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>Date and time when the figures in the table was last updated, in UTC time.</value>
         [Required]
         [RegularExpression("^((19|20)\\d\\d)\\-(0?[1-9]|1[012])\\-(0?[1-9]|[12][0-9]|3[01])$")]
-        [DataMember(Name="updated", EmitDefaultValue=true)]
+        [DataMember(Name = "updated", EmitDefaultValue = true)]
         public DateTime? Updated { get; set; }
 
         /// <summary>
@@ -76,7 +78,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>First period</value>
         /* <example>2017</example> */
         [Required]
-        [DataMember(Name="firstPeriod", EmitDefaultValue=true)]
+        [DataMember(Name = "firstPeriod", EmitDefaultValue = true)]
         public string? FirstPeriod { get; set; }
 
         /// <summary>
@@ -85,13 +87,13 @@ namespace PxWeb.Api2.Server.Models
         /// <value>Last period</value>
         /* <example>2022</example> */
         [Required]
-        [DataMember(Name="lastPeriod", EmitDefaultValue=true)]
+        [DataMember(Name = "lastPeriod", EmitDefaultValue = true)]
         public string? LastPeriod { get; set; }
 
         /// <summary>
         /// Gets or Sets Category
         /// </summary>
-        [DataMember(Name="category", EmitDefaultValue=true)]
+        [DataMember(Name = "category", EmitDefaultValue = true)]
         public TableCategory Category { get; set; }
 
         /// <summary>
@@ -99,41 +101,41 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>List of varibles name</value>
         [Required]
-        [DataMember(Name="variableNames", EmitDefaultValue=false)]
+        [DataMember(Name = "variableNames", EmitDefaultValue = false)]
         public List<string> VariableNames { get; set; }
 
         /// <summary>
         /// If the table is discontinued or not. That is if it no longer updated with new figures.
         /// </summary>
         /// <value>If the table is discontinued or not. That is if it no longer updated with new figures.</value>
-        [DataMember(Name="discontinued", EmitDefaultValue=true)]
+        [DataMember(Name = "discontinued", EmitDefaultValue = true)]
         public bool? Discontinued { get; set; }
 
         /// <summary>
         /// The source of the table
         /// </summary>
         /// <value>The source of the table</value>
-        [DataMember(Name="source", EmitDefaultValue=false)]
+        [DataMember(Name = "source", EmitDefaultValue = false)]
         public string? Source { get; set; }
 
         /// <summary>
         /// The subject code of the table
         /// </summary>
         /// <value>The subject code of the table</value>
-        [DataMember(Name="subjectCode", EmitDefaultValue=false)]
+        [DataMember(Name = "subjectCode", EmitDefaultValue = false)]
         public string? SubjectCode { get; set; }
 
         /// <summary>
         /// Gets or Sets TimeUnit
         /// </summary>
-        [DataMember(Name="timeUnit", EmitDefaultValue=true)]
+        [DataMember(Name = "timeUnit", EmitDefaultValue = true)]
         public TimeUnit TimeUnit { get; set; }
 
         /// <summary>
         /// The path to the table
         /// </summary>
         /// <value>The path to the table</value>
-        [DataMember(Name="paths", EmitDefaultValue=false)]
+        [DataMember(Name = "paths", EmitDefaultValue = false)]
         public List<List<PathElement>> Paths { get; set; }
 
         /// <summary>
@@ -141,7 +143,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>Links to ...</value>
         [Required]
-        [DataMember(Name="links", EmitDefaultValue=true)]
+        [DataMember(Name = "links", EmitDefaultValue = true)]
         public List<Link> Links { get; set; }
 
         /// <summary>
@@ -203,85 +205,85 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Id == other.Id ||
                     Id != null &&
                     Id.Equals(other.Id)
-                ) && 
+                ) &&
                 (
                     Label == other.Label ||
                     Label != null &&
                     Label.Equals(other.Label)
-                ) && 
+                ) &&
                 (
                     Description == other.Description ||
                     Description != null &&
                     Description.Equals(other.Description)
-                ) && 
+                ) &&
                 (
                     SortCode == other.SortCode ||
                     SortCode != null &&
                     SortCode.Equals(other.SortCode)
-                ) && 
+                ) &&
                 (
                     Tags == other.Tags ||
                     Tags != null &&
                     other.Tags != null &&
                     Tags.SequenceEqual(other.Tags)
-                ) && 
+                ) &&
                 (
                     Updated == other.Updated ||
                     Updated != null &&
                     Updated.Equals(other.Updated)
-                ) && 
+                ) &&
                 (
                     FirstPeriod == other.FirstPeriod ||
                     FirstPeriod != null &&
                     FirstPeriod.Equals(other.FirstPeriod)
-                ) && 
+                ) &&
                 (
                     LastPeriod == other.LastPeriod ||
                     LastPeriod != null &&
                     LastPeriod.Equals(other.LastPeriod)
-                ) && 
+                ) &&
                 (
                     Category == other.Category ||
-                    
+
                     Category.Equals(other.Category)
-                ) && 
+                ) &&
                 (
                     VariableNames == other.VariableNames ||
                     VariableNames != null &&
                     other.VariableNames != null &&
                     VariableNames.SequenceEqual(other.VariableNames)
-                ) && 
+                ) &&
                 (
                     Discontinued == other.Discontinued ||
                     Discontinued != null &&
                     Discontinued.Equals(other.Discontinued)
-                ) && 
+                ) &&
                 (
                     Source == other.Source ||
                     Source != null &&
                     Source.Equals(other.Source)
-                ) && 
+                ) &&
                 (
                     SubjectCode == other.SubjectCode ||
                     SubjectCode != null &&
                     SubjectCode.Equals(other.SubjectCode)
-                ) && 
+                ) &&
                 (
                     TimeUnit == other.TimeUnit ||
-                    
+
                     TimeUnit.Equals(other.TimeUnit)
-                ) && 
+                ) &&
                 (
                     Paths == other.Paths ||
                     Paths != null &&
                     other.Paths != null &&
                     Paths.SequenceEqual(other.Paths)
-                ) && 
+                ) &&
                 (
                     Links == other.Links ||
                     Links != null &&
@@ -300,44 +302,44 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Id != null)
+                if (Id != null)
                     hashCode = hashCode * 59 + Id.GetHashCode();
-                    if (Label != null)
+                if (Label != null)
                     hashCode = hashCode * 59 + Label.GetHashCode();
-                    if (Description != null)
+                if (Description != null)
                     hashCode = hashCode * 59 + Description.GetHashCode();
-                    if (SortCode != null)
+                if (SortCode != null)
                     hashCode = hashCode * 59 + SortCode.GetHashCode();
-                    if (Tags != null)
+                if (Tags != null)
                     hashCode = hashCode * 59 + Tags.GetHashCode();
-                    if (Updated != null)
+                if (Updated != null)
                     hashCode = hashCode * 59 + Updated.GetHashCode();
-                    if (FirstPeriod != null)
+                if (FirstPeriod != null)
                     hashCode = hashCode * 59 + FirstPeriod.GetHashCode();
-                    if (LastPeriod != null)
+                if (LastPeriod != null)
                     hashCode = hashCode * 59 + LastPeriod.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + Category.GetHashCode();
-                    if (VariableNames != null)
+
+                hashCode = hashCode * 59 + Category.GetHashCode();
+                if (VariableNames != null)
                     hashCode = hashCode * 59 + VariableNames.GetHashCode();
-                    if (Discontinued != null)
+                if (Discontinued != null)
                     hashCode = hashCode * 59 + Discontinued.GetHashCode();
-                    if (Source != null)
+                if (Source != null)
                     hashCode = hashCode * 59 + Source.GetHashCode();
-                    if (SubjectCode != null)
+                if (SubjectCode != null)
                     hashCode = hashCode * 59 + SubjectCode.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + TimeUnit.GetHashCode();
-                    if (Paths != null)
+
+                hashCode = hashCode * 59 + TimeUnit.GetHashCode();
+                if (Paths != null)
                     hashCode = hashCode * 59 + Paths.GetHashCode();
-                    if (Links != null)
+                if (Links != null)
                     hashCode = hashCode * 59 + Links.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(Table left, Table right)
         {
@@ -349,7 +351,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

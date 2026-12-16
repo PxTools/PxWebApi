@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -31,21 +33,21 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The variable code.</value>
         [Required]
-        [DataMember(Name="variableCode", EmitDefaultValue=false)]
+        [DataMember(Name = "variableCode", EmitDefaultValue = false)]
         public string VariableCode { get; set; }
 
         /// <summary>
         /// The identifier of the codelist that should be applied
         /// </summary>
         /// <value>The identifier of the codelist that should be applied</value>
-        [DataMember(Name="codelist", EmitDefaultValue=true)]
+        [DataMember(Name = "codelist", EmitDefaultValue = true)]
         public string? Codelist { get; set; }
 
         /// <summary>
         /// An array of string that specifies wich values sould be selected. Either as value codes or value expressions
         /// </summary>
         /// <value>An array of string that specifies wich values sould be selected. Either as value codes or value expressions</value>
-        [DataMember(Name="valueCodes", EmitDefaultValue=false)]
+        [DataMember(Name = "valueCodes", EmitDefaultValue = false)]
         public List<string> ValueCodes { get; set; }
 
         /// <summary>
@@ -94,17 +96,17 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     VariableCode == other.VariableCode ||
                     VariableCode != null &&
                     VariableCode.Equals(other.VariableCode)
-                ) && 
+                ) &&
                 (
                     Codelist == other.Codelist ||
                     Codelist != null &&
                     Codelist.Equals(other.Codelist)
-                ) && 
+                ) &&
                 (
                     ValueCodes == other.ValueCodes ||
                     ValueCodes != null &&
@@ -123,18 +125,18 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (VariableCode != null)
+                if (VariableCode != null)
                     hashCode = hashCode * 59 + VariableCode.GetHashCode();
-                    if (Codelist != null)
+                if (Codelist != null)
                     hashCode = hashCode * 59 + Codelist.GetHashCode();
-                    if (ValueCodes != null)
+                if (ValueCodes != null)
                     hashCode = hashCode * 59 + ValueCodes.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(VariableSelection left, VariableSelection right)
         {
@@ -146,7 +148,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

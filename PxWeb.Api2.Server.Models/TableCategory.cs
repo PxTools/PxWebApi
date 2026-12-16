@@ -9,48 +9,50 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
+    /// <summary>
+    /// Mostly for internal use. Which category table belongs to. internal, public, private or section.
+    /// </summary>
+    /// <value>Mostly for internal use. Which category table belongs to. internal, public, private or section.</value>
+    [TypeConverter(typeof(CustomEnumConverter<TableCategory>))]
+    [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum TableCategory
+    {
+
         /// <summary>
-        /// Mostly for internal use. Which category table belongs to. internal, public, private or section.
+        /// Enum InternalEnum for internal
         /// </summary>
-        /// <value>Mostly for internal use. Which category table belongs to. internal, public, private or section.</value>
-        [TypeConverter(typeof(CustomEnumConverter<TableCategory>))]
-        [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-        public enum TableCategory
-        {
-            
-            /// <summary>
-            /// Enum InternalEnum for internal
-            /// </summary>
-            [EnumMember(Value = "internal")]
-            InternalEnum = 1,
-            
-            /// <summary>
-            /// Enum PublicEnum for public
-            /// </summary>
-            [EnumMember(Value = "public")]
-            PublicEnum = 2,
-            
-            /// <summary>
-            /// Enum PrivateEnum for private
-            /// </summary>
-            [EnumMember(Value = "private")]
-            PrivateEnum = 3,
-            
-            /// <summary>
-            /// Enum SectionEnum for section
-            /// </summary>
-            [EnumMember(Value = "section")]
-            SectionEnum = 4
-        }
+        [EnumMember(Value = "internal")]
+        InternalEnum = 1,
+
+        /// <summary>
+        /// Enum PublicEnum for public
+        /// </summary>
+        [EnumMember(Value = "public")]
+        PublicEnum = 2,
+
+        /// <summary>
+        /// Enum PrivateEnum for private
+        /// </summary>
+        [EnumMember(Value = "private")]
+        PrivateEnum = 3,
+
+        /// <summary>
+        /// Enum SectionEnum for section
+        /// </summary>
+        [EnumMember(Value = "section")]
+        SectionEnum = 4
+    }
 }

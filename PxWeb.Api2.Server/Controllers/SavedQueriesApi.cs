@@ -11,22 +11,25 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
-using Swashbuckle.AspNetCore.Annotations;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.Mvc;
+
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
+using Swashbuckle.AspNetCore.Annotations;
+using Swashbuckle.AspNetCore.SwaggerGen;
+
 namespace PxWeb.Api2.Server.Controllers
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
     [ApiController]
     public abstract class SavedQueriesApiController : ControllerBase
-    { 
+    {
         /// <summary>
         /// Save a query for later use.
         /// </summary>
@@ -42,7 +45,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 201, type: typeof(SavedQueryResponse), description: "Saved query created and returned with the id specified.")]
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult CreateSaveQuery([FromBody]SavedQuery? savedQuery);
+        public abstract IActionResult CreateSaveQuery([FromBody] SavedQuery? savedQuery);
 
         /// <summary>
         /// Retrieves the content of a saved query.
@@ -61,7 +64,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetSaveQuery([FromRoute (Name = "id")][Required]string id);
+        public abstract IActionResult GetSaveQuery([FromRoute(Name = "id")][Required] string id);
 
         /// <summary>
         /// Retrieves the selection that the saved query will result in. Selection expressions will be transformed into actual value codes.
@@ -82,7 +85,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetSavedQuerySelection([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public abstract IActionResult GetSavedQuerySelection([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang);
 
         /// <summary>
         /// Retrieves the data by running the saved query.
@@ -106,6 +109,6 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult RunSaveQuery([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams);
+        public abstract IActionResult RunSaveQuery([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang, [FromQuery(Name = "outputFormat")] OutputFormatType? outputFormat, [FromQuery(Name = "outputFormatParams")] List<OutputFormatParamType>? outputFormatParams);
     }
 }

@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,14 +32,14 @@ namespace PxWeb.Api2.Server.Models
         /// Must be shown to end user if true
         /// </summary>
         /// <value>Must be shown to end user if true</value>
-        [DataMember(Name="mandatory", EmitDefaultValue=true)]
+        [DataMember(Name = "mandatory", EmitDefaultValue = true)]
         public bool? Mandatory { get; set; } = false;
 
         /// <summary>
         /// Gets or Sets Text
         /// </summary>
         [Required]
-        [DataMember(Name="text", EmitDefaultValue=false)]
+        [DataMember(Name = "text", EmitDefaultValue = false)]
         public string Text { get; set; }
 
         /// <summary>
@@ -85,12 +87,12 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Mandatory == other.Mandatory ||
-                    
+
                     Mandatory.Equals(other.Mandatory)
-                ) && 
+                ) &&
                 (
                     Text == other.Text ||
                     Text != null &&
@@ -108,16 +110,16 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    
-                    hashCode = hashCode * 59 + Mandatory.GetHashCode();
-                    if (Text != null)
+
+                hashCode = hashCode * 59 + Mandatory.GetHashCode();
+                if (Text != null)
                     hashCode = hashCode * 59 + Text.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(Note left, Note right)
         {
@@ -129,7 +131,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

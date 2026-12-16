@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -31,7 +33,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The current page number.</value>
         [Required]
-        [DataMember(Name="pageNumber", EmitDefaultValue=true)]
+        [DataMember(Name = "pageNumber", EmitDefaultValue = true)]
         public int PageNumber { get; set; }
 
         /// <summary>
@@ -40,7 +42,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The maximal number of elements in a page</value>
         /* <example>100</example> */
         [Required]
-        [DataMember(Name="pageSize", EmitDefaultValue=true)]
+        [DataMember(Name = "pageSize", EmitDefaultValue = true)]
         public int PageSize { get; set; }
 
         /// <summary>
@@ -48,7 +50,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>the Total number of elements</value>
         [Required]
-        [DataMember(Name="totalElements", EmitDefaultValue=true)]
+        [DataMember(Name = "totalElements", EmitDefaultValue = true)]
         public int TotalElements { get; set; }
 
         /// <summary>
@@ -56,13 +58,13 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The total number of pages</value>
         [Required]
-        [DataMember(Name="totalPages", EmitDefaultValue=true)]
+        [DataMember(Name = "totalPages", EmitDefaultValue = true)]
         public int TotalPages { get; set; }
 
         /// <summary>
         /// Gets or Sets Links
         /// </summary>
-        [DataMember(Name="links", EmitDefaultValue=false)]
+        [DataMember(Name = "links", EmitDefaultValue = false)]
         public List<Link> Links { get; set; }
 
         /// <summary>
@@ -113,27 +115,27 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     PageNumber == other.PageNumber ||
-                    
+
                     PageNumber.Equals(other.PageNumber)
-                ) && 
+                ) &&
                 (
                     PageSize == other.PageSize ||
-                    
+
                     PageSize.Equals(other.PageSize)
-                ) && 
+                ) &&
                 (
                     TotalElements == other.TotalElements ||
-                    
+
                     TotalElements.Equals(other.TotalElements)
-                ) && 
+                ) &&
                 (
                     TotalPages == other.TotalPages ||
-                    
+
                     TotalPages.Equals(other.TotalPages)
-                ) && 
+                ) &&
                 (
                     Links == other.Links ||
                     Links != null &&
@@ -152,22 +154,22 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    
-                    hashCode = hashCode * 59 + PageNumber.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + PageSize.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + TotalElements.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + TotalPages.GetHashCode();
-                    if (Links != null)
+
+                hashCode = hashCode * 59 + PageNumber.GetHashCode();
+
+                hashCode = hashCode * 59 + PageSize.GetHashCode();
+
+                hashCode = hashCode * 59 + TotalElements.GetHashCode();
+
+                hashCode = hashCode * 59 + TotalPages.GetHashCode();
+                if (Links != null)
                     hashCode = hashCode * 59 + Links.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(PageInfo left, PageInfo right)
         {
@@ -179,7 +181,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

@@ -11,22 +11,25 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
-using Swashbuckle.AspNetCore.Annotations;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.Mvc;
+
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
+using Swashbuckle.AspNetCore.Annotations;
+using Swashbuckle.AspNetCore.SwaggerGen;
+
 namespace PxWeb.Api2.Server.Controllers
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
     [ApiController]
     public abstract class TablesApiController : ControllerBase
-    { 
+    {
         /// <summary>
         /// Get the default selection for table by {id}.
         /// </summary>
@@ -45,7 +48,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetDefaultSelection([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public abstract IActionResult GetDefaultSelection([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang);
 
         /// <summary>
         /// Get metadata about table by {id}.
@@ -68,7 +71,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetMetadataById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "defaultSelection")]bool? defaultSelection, [FromQuery (Name = "savedQuery")]string? savedQuery, [FromQuery (Name = "codelist")]Dictionary<string, string>? codelist);
+        public abstract IActionResult GetMetadataById([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang, [FromQuery(Name = "defaultSelection")] bool? defaultSelection, [FromQuery(Name = "savedQuery")] string? savedQuery, [FromQuery(Name = "codelist")] Dictionary<string, string>? codelist);
 
         /// <summary>
         /// Get Table by {id}.
@@ -87,7 +90,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetTableById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public abstract IActionResult GetTableById([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang);
 
         /// <summary>
         /// Get data for table by {id}.
@@ -115,7 +118,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetTableData([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "valuecodes")]Dictionary<string, List<string>>? valuecodes, [FromQuery (Name = "codelist")]Dictionary<string, string>? codelist, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams, [FromQuery (Name = "heading")]List<string>? heading, [FromQuery (Name = "stub")]List<string>? stub);
+        public abstract IActionResult GetTableData([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang, [FromQuery(Name = "valuecodes")] Dictionary<string, List<string>>? valuecodes, [FromQuery(Name = "codelist")] Dictionary<string, string>? codelist, [FromQuery(Name = "outputFormat")] OutputFormatType? outputFormat, [FromQuery(Name = "outputFormatParams")] List<OutputFormatParamType>? outputFormatParams, [FromQuery(Name = "heading")] List<string>? heading, [FromQuery(Name = "stub")] List<string>? stub);
 
         /// <summary>
         /// Get data for table by {id}.
@@ -140,7 +143,7 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetTableDataByPost([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams, [FromBody]VariablesSelection? variablesSelection);
+        public abstract IActionResult GetTableDataByPost([FromRoute(Name = "id")][Required] string id, [FromQuery(Name = "lang")] string? lang, [FromQuery(Name = "outputFormat")] OutputFormatType? outputFormat, [FromQuery(Name = "outputFormatParams")] List<OutputFormatParamType>? outputFormatParams, [FromBody] VariablesSelection? variablesSelection);
 
         /// <summary>
         /// Get all Tables.
@@ -157,6 +160,6 @@ namespace PxWeb.Api2.Server.Controllers
         [ValidateModelState]
         [SwaggerOperation("ListAllTables")]
         [SwaggerResponse(statusCode: 200, type: typeof(TablesResponse), description: "Success")]
-        public abstract IActionResult ListAllTables([FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "query")]string? query, [FromQuery (Name = "pastDays")]int? pastDays, [FromQuery (Name = "includeDiscontinued")]bool? includeDiscontinued, [FromQuery (Name = "pageNumber")]int? pageNumber, [FromQuery (Name = "pageSize")]int? pageSize);
+        public abstract IActionResult ListAllTables([FromQuery(Name = "lang")] string? lang, [FromQuery(Name = "query")] string? query, [FromQuery(Name = "pastDays")] int? pastDays, [FromQuery(Name = "includeDiscontinued")] bool? includeDiscontinued, [FromQuery(Name = "pageNumber")] int? pageNumber, [FromQuery(Name = "pageSize")] int? pageSize);
     }
 }

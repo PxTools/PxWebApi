@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -32,7 +34,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The code for the value.</value>
         /* <example>SE22</example> */
         [Required]
-        [DataMember(Name="code", EmitDefaultValue=false)]
+        [DataMember(Name = "code", EmitDefaultValue = false)]
         public string Code { get; set; }
 
         /// <summary>
@@ -41,7 +43,7 @@ namespace PxWeb.Api2.Server.Models
         /// <value>The textual representation for the value</value>
         /* <example>Sydsverige</example> */
         [Required]
-        [DataMember(Name="label", EmitDefaultValue=false)]
+        [DataMember(Name = "label", EmitDefaultValue = false)]
         public string Label { get; set; }
 
         /// <summary>
@@ -50,14 +52,14 @@ namespace PxWeb.Api2.Server.Models
         /// <value>An array of codes from the origial codelist for the variable that cand be mapped to this value</value>
         /* <example>[&quot;10&quot;, &quot;12&quot;]</example> */
         [Required]
-        [DataMember(Name="valueMap", EmitDefaultValue=false)]
+        [DataMember(Name = "valueMap", EmitDefaultValue = false)]
         public List<string> VarValueMap { get; set; }
 
         /// <summary>
         /// Optional notes that are associated with the value
         /// </summary>
         /// <value>Optional notes that are associated with the value</value>
-        [DataMember(Name="notes", EmitDefaultValue=false)]
+        [DataMember(Name = "notes", EmitDefaultValue = false)]
         public List<Note> Notes { get; set; }
 
         /// <summary>
@@ -107,23 +109,23 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Code == other.Code ||
                     Code != null &&
                     Code.Equals(other.Code)
-                ) && 
+                ) &&
                 (
                     Label == other.Label ||
                     Label != null &&
                     Label.Equals(other.Label)
-                ) && 
+                ) &&
                 (
                     VarValueMap == other.VarValueMap ||
                     VarValueMap != null &&
                     other.VarValueMap != null &&
                     VarValueMap.SequenceEqual(other.VarValueMap)
-                ) && 
+                ) &&
                 (
                     Notes == other.Notes ||
                     Notes != null &&
@@ -142,20 +144,20 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Code != null)
+                if (Code != null)
                     hashCode = hashCode * 59 + Code.GetHashCode();
-                    if (Label != null)
+                if (Label != null)
                     hashCode = hashCode * 59 + Label.GetHashCode();
-                    if (VarValueMap != null)
+                if (VarValueMap != null)
                     hashCode = hashCode * 59 + VarValueMap.GetHashCode();
-                    if (Notes != null)
+                if (Notes != null)
                     hashCode = hashCode * 59 + Notes.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(ValueMap left, ValueMap right)
         {
@@ -167,7 +169,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

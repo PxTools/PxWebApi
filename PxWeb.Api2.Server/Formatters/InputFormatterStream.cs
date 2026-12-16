@@ -11,6 +11,7 @@
 using System;
 using System.IO;
 using System.Threading.Tasks;
+
 using Microsoft.AspNetCore.Mvc.Formatters;
 
 namespace PxWeb.Api2.Server.Formatters

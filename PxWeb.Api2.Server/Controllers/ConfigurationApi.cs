@@ -11,22 +11,25 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
-using Swashbuckle.AspNetCore.Annotations;
-using Swashbuckle.AspNetCore.SwaggerGen;
+using Microsoft.AspNetCore.Mvc;
+
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
+using Swashbuckle.AspNetCore.Annotations;
+using Swashbuckle.AspNetCore.SwaggerGen;
+
 namespace PxWeb.Api2.Server.Controllers
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
     [ApiController]
     public abstract class ConfigurationApiController : ControllerBase
-    { 
+    {
         /// <summary>
         /// Get API configuration.
         /// </summary>

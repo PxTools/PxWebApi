@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// extension at root level
     /// </summary>
@@ -30,48 +32,48 @@ namespace PxWeb.Api2.Server.Models
         /// Describes if a note of a certain index is mandatory.
         /// </summary>
         /// <value>Describes if a note of a certain index is mandatory.</value>
-        [DataMember(Name="noteMandatory", EmitDefaultValue=false)]
+        [DataMember(Name = "noteMandatory", EmitDefaultValue = false)]
         public Dictionary<string, bool> NoteMandatory { get; set; }
 
         /// <summary>
         /// Gets or Sets Px
         /// </summary>
-        [DataMember(Name="px", EmitDefaultValue=false)]
+        [DataMember(Name = "px", EmitDefaultValue = false)]
         public ExtensionRootPx? Px { get; set; }
 
         /// <summary>
         /// Earliest time period in table
         /// </summary>
         /// <value>Earliest time period in table</value>
-        [DataMember(Name="firstPeriod", EmitDefaultValue=false)]
+        [DataMember(Name = "firstPeriod", EmitDefaultValue = false)]
         public string? FirstPeriod { get; set; }
 
         /// <summary>
         /// Latest time period in table
         /// </summary>
         /// <value>Latest time period in table</value>
-        [DataMember(Name="lastPeriod", EmitDefaultValue=false)]
+        [DataMember(Name = "lastPeriod", EmitDefaultValue = false)]
         public string? LastPeriod { get; set; }
 
         /// <summary>
         /// Tag for table
         /// </summary>
         /// <value>Tag for table</value>
-        [DataMember(Name="tags", EmitDefaultValue=false)]
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
         public List<string> Tags { get; set; }
 
         /// <summary>
         /// If the table is discontinued or not. That is if it no longer updated with new figures.
         /// </summary>
         /// <value>If the table is discontinued or not. That is if it no longer updated with new figures.</value>
-        [DataMember(Name="discontinued", EmitDefaultValue=true)]
+        [DataMember(Name = "discontinued", EmitDefaultValue = true)]
         public bool? Discontinued { get; set; }
 
         /// <summary>
         /// A list of contacts associated with the table.
         /// </summary>
         /// <value>A list of contacts associated with the table.</value>
-        [DataMember(Name="contact", EmitDefaultValue=false)]
+        [DataMember(Name = "contact", EmitDefaultValue = false)]
         public List<Contact> Contact { get; set; }
 
         /// <summary>
@@ -124,39 +126,39 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     NoteMandatory == other.NoteMandatory ||
                     NoteMandatory != null &&
                     other.NoteMandatory != null &&
                     NoteMandatory.SequenceEqual(other.NoteMandatory)
-                ) && 
+                ) &&
                 (
                     Px == other.Px ||
                     Px != null &&
                     Px.Equals(other.Px)
-                ) && 
+                ) &&
                 (
                     FirstPeriod == other.FirstPeriod ||
                     FirstPeriod != null &&
                     FirstPeriod.Equals(other.FirstPeriod)
-                ) && 
+                ) &&
                 (
                     LastPeriod == other.LastPeriod ||
                     LastPeriod != null &&
                     LastPeriod.Equals(other.LastPeriod)
-                ) && 
+                ) &&
                 (
                     Tags == other.Tags ||
                     Tags != null &&
                     other.Tags != null &&
                     Tags.SequenceEqual(other.Tags)
-                ) && 
+                ) &&
                 (
                     Discontinued == other.Discontinued ||
                     Discontinued != null &&
                     Discontinued.Equals(other.Discontinued)
-                ) && 
+                ) &&
                 (
                     Contact == other.Contact ||
                     Contact != null &&
@@ -175,26 +177,26 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (NoteMandatory != null)
+                if (NoteMandatory != null)
                     hashCode = hashCode * 59 + NoteMandatory.GetHashCode();
-                    if (Px != null)
+                if (Px != null)
                     hashCode = hashCode * 59 + Px.GetHashCode();
-                    if (FirstPeriod != null)
+                if (FirstPeriod != null)
                     hashCode = hashCode * 59 + FirstPeriod.GetHashCode();
-                    if (LastPeriod != null)
+                if (LastPeriod != null)
                     hashCode = hashCode * 59 + LastPeriod.GetHashCode();
-                    if (Tags != null)
+                if (Tags != null)
                     hashCode = hashCode * 59 + Tags.GetHashCode();
-                    if (Discontinued != null)
+                if (Discontinued != null)
                     hashCode = hashCode * 59 + Discontinued.GetHashCode();
-                    if (Contact != null)
+                if (Contact != null)
                     hashCode = hashCode * 59 + Contact.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(ExtensionRoot left, ExtensionRoot right)
         {
@@ -206,7 +208,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

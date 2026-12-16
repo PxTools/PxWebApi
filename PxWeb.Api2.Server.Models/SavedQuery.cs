@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,14 +32,14 @@ namespace PxWeb.Api2.Server.Models
         /// The id of the saved query
         /// </summary>
         /// <value>The id of the saved query</value>
-        [DataMember(Name="id", EmitDefaultValue=false)]
+        [DataMember(Name = "id", EmitDefaultValue = false)]
         public string? Id { get; set; }
 
         /// <summary>
         /// Gets or Sets Selection
         /// </summary>
         [Required]
-        [DataMember(Name="selection", EmitDefaultValue=false)]
+        [DataMember(Name = "selection", EmitDefaultValue = false)]
         public VariablesSelection Selection { get; set; }
 
         /// <summary>
@@ -45,7 +47,7 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>language code for the language used in this response</value>
         [Required]
-        [DataMember(Name="language", EmitDefaultValue=false)]
+        [DataMember(Name = "language", EmitDefaultValue = false)]
         public string Language { get; set; }
 
         /// <summary>
@@ -53,19 +55,19 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>which table the query is for</value>
         [Required]
-        [DataMember(Name="tableId", EmitDefaultValue=false)]
+        [DataMember(Name = "tableId", EmitDefaultValue = false)]
         public string TableId { get; set; }
 
         /// <summary>
         /// Gets or Sets OutputFormat
         /// </summary>
-        [DataMember(Name="outputFormat", EmitDefaultValue=true)]
+        [DataMember(Name = "outputFormat", EmitDefaultValue = true)]
         public OutputFormatType OutputFormat { get; set; }
 
         /// <summary>
         /// Gets or Sets OutputFormatParams
         /// </summary>
-        [DataMember(Name="outputFormatParams", EmitDefaultValue=false)]
+        [DataMember(Name = "outputFormatParams", EmitDefaultValue = false)]
         public List<OutputFormatParamType> OutputFormatParams { get; set; }
 
         /// <summary>
@@ -117,32 +119,32 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Id == other.Id ||
                     Id != null &&
                     Id.Equals(other.Id)
-                ) && 
+                ) &&
                 (
                     Selection == other.Selection ||
                     Selection != null &&
                     Selection.Equals(other.Selection)
-                ) && 
+                ) &&
                 (
                     Language == other.Language ||
                     Language != null &&
                     Language.Equals(other.Language)
-                ) && 
+                ) &&
                 (
                     TableId == other.TableId ||
                     TableId != null &&
                     TableId.Equals(other.TableId)
-                ) && 
+                ) &&
                 (
                     OutputFormat == other.OutputFormat ||
-                    
+
                     OutputFormat.Equals(other.OutputFormat)
-                ) && 
+                ) &&
                 (
                     OutputFormatParams == other.OutputFormatParams ||
                     OutputFormatParams != null &&
@@ -161,24 +163,24 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Id != null)
+                if (Id != null)
                     hashCode = hashCode * 59 + Id.GetHashCode();
-                    if (Selection != null)
+                if (Selection != null)
                     hashCode = hashCode * 59 + Selection.GetHashCode();
-                    if (Language != null)
+                if (Language != null)
                     hashCode = hashCode * 59 + Language.GetHashCode();
-                    if (TableId != null)
+                if (TableId != null)
                     hashCode = hashCode * 59 + TableId.GetHashCode();
-                    
-                    hashCode = hashCode * 59 + OutputFormat.GetHashCode();
-                    if (OutputFormatParams != null)
+
+                hashCode = hashCode * 59 + OutputFormat.GetHashCode();
+                if (OutputFormatParams != null)
                     hashCode = hashCode * 59 + OutputFormatParams.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(SavedQuery left, SavedQuery right)
         {
@@ -190,7 +192,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

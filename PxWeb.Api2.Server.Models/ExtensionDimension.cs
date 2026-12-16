@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// extension at dimension
     /// </summary>
@@ -30,84 +32,84 @@ namespace PxWeb.Api2.Server.Models
         /// Can dimension be elminated
         /// </summary>
         /// <value>Can dimension be elminated</value>
-        [DataMember(Name="elimination", EmitDefaultValue=true)]
+        [DataMember(Name = "elimination", EmitDefaultValue = true)]
         public bool? Elimination { get; set; }
 
         /// <summary>
         /// Elimination value code
         /// </summary>
         /// <value>Elimination value code</value>
-        [DataMember(Name="eliminationValueCode", EmitDefaultValue=false)]
+        [DataMember(Name = "eliminationValueCode", EmitDefaultValue = false)]
         public string? EliminationValueCode { get; set; }
 
         /// <summary>
         /// Describes if a note of a certain index is mandatory.
         /// </summary>
         /// <value>Describes if a note of a certain index is mandatory.</value>
-        [DataMember(Name="noteMandatory", EmitDefaultValue=false)]
+        [DataMember(Name = "noteMandatory", EmitDefaultValue = false)]
         public Dictionary<string, bool> NoteMandatory { get; set; }
 
         /// <summary>
         /// Describes which value note are mandatory
         /// </summary>
         /// <value>Describes which value note are mandatory</value>
-        [DataMember(Name="categoryNoteMandatory", EmitDefaultValue=false)]
+        [DataMember(Name = "categoryNoteMandatory", EmitDefaultValue = false)]
         public Dictionary<string, Dictionary<string, bool>> CategoryNoteMandatory { get; set; }
 
         /// <summary>
         /// Text with information on the exact period for the statistics
         /// </summary>
         /// <value>Text with information on the exact period for the statistics</value>
-        [DataMember(Name="refperiod", EmitDefaultValue=false)]
+        [DataMember(Name = "refperiod", EmitDefaultValue = false)]
         public Dictionary<string, string> Refperiod { get; set; }
 
         /// <summary>
         /// Information about how variables are presented
         /// </summary>
         /// <value>Information about how variables are presented</value>
-        [DataMember(Name="show", EmitDefaultValue=false)]
+        [DataMember(Name = "show", EmitDefaultValue = false)]
         public string? Show { get; set; }
 
         /// <summary>
         /// Available codelists for this dimension
         /// </summary>
         /// <value>Available codelists for this dimension</value>
-        [DataMember(Name="codelists", EmitDefaultValue=false)]
+        [DataMember(Name = "codelists", EmitDefaultValue = false)]
         public List<CodelistInformation> Codelists { get; set; }
 
         /// <summary>
         /// Indicates if data is stock, flow or average.
         /// </summary>
         /// <value>Indicates if data is stock, flow or average.</value>
-        [DataMember(Name="measuringType", EmitDefaultValue=false)]
+        [DataMember(Name = "measuringType", EmitDefaultValue = false)]
         public Dictionary<string, MeasuringType> MeasuringType { get; set; }
 
         /// <summary>
         /// Indicates if data is in current or fixed prices.
         /// </summary>
         /// <value>Indicates if data is in current or fixed prices.</value>
-        [DataMember(Name="priceType", EmitDefaultValue=false)]
+        [DataMember(Name = "priceType", EmitDefaultValue = false)]
         public Dictionary<string, PriceType> PriceType { get; set; }
 
         /// <summary>
         /// Describes adjustments made to the data
         /// </summary>
         /// <value>Describes adjustments made to the data</value>
-        [DataMember(Name="adjustment", EmitDefaultValue=false)]
+        [DataMember(Name = "adjustment", EmitDefaultValue = false)]
         public Dictionary<string, Adjustment> Adjustment { get; set; }
 
         /// <summary>
         /// Base period for, for instance index series. Is shown with the footnote. If there is a contents variable the keyword is repeated for each value of the contents variable.
         /// </summary>
         /// <value>Base period for, for instance index series. Is shown with the footnote. If there is a contents variable the keyword is repeated for each value of the contents variable.</value>
-        [DataMember(Name="basePeriod", EmitDefaultValue=false)]
+        [DataMember(Name = "basePeriod", EmitDefaultValue = false)]
         public Dictionary<string, string> BasePeriod { get; set; }
 
         /// <summary>
         /// An alternative text for the dimension value
         /// </summary>
         /// <value>An alternative text for the dimension value</value>
-        [DataMember(Name="alternativeText", EmitDefaultValue=false)]
+        [DataMember(Name = "alternativeText", EmitDefaultValue = false)]
         public Dictionary<string, string> AlternativeText { get; set; }
 
         /// <summary>
@@ -165,70 +167,70 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Elimination == other.Elimination ||
-                    
+
                     Elimination.Equals(other.Elimination)
-                ) && 
+                ) &&
                 (
                     EliminationValueCode == other.EliminationValueCode ||
                     EliminationValueCode != null &&
                     EliminationValueCode.Equals(other.EliminationValueCode)
-                ) && 
+                ) &&
                 (
                     NoteMandatory == other.NoteMandatory ||
                     NoteMandatory != null &&
                     other.NoteMandatory != null &&
                     NoteMandatory.SequenceEqual(other.NoteMandatory)
-                ) && 
+                ) &&
                 (
                     CategoryNoteMandatory == other.CategoryNoteMandatory ||
                     CategoryNoteMandatory != null &&
                     other.CategoryNoteMandatory != null &&
                     CategoryNoteMandatory.SequenceEqual(other.CategoryNoteMandatory)
-                ) && 
+                ) &&
                 (
                     Refperiod == other.Refperiod ||
                     Refperiod != null &&
                     other.Refperiod != null &&
                     Refperiod.SequenceEqual(other.Refperiod)
-                ) && 
+                ) &&
                 (
                     Show == other.Show ||
                     Show != null &&
                     Show.Equals(other.Show)
-                ) && 
+                ) &&
                 (
                     Codelists == other.Codelists ||
                     Codelists != null &&
                     other.Codelists != null &&
                     Codelists.SequenceEqual(other.Codelists)
-                ) && 
+                ) &&
                 (
                     MeasuringType == other.MeasuringType ||
                     MeasuringType != null &&
                     other.MeasuringType != null &&
                     MeasuringType.SequenceEqual(other.MeasuringType)
-                ) && 
+                ) &&
                 (
                     PriceType == other.PriceType ||
                     PriceType != null &&
                     other.PriceType != null &&
                     PriceType.SequenceEqual(other.PriceType)
-                ) && 
+                ) &&
                 (
                     Adjustment == other.Adjustment ||
                     Adjustment != null &&
                     other.Adjustment != null &&
                     Adjustment.SequenceEqual(other.Adjustment)
-                ) && 
+                ) &&
                 (
                     BasePeriod == other.BasePeriod ||
                     BasePeriod != null &&
                     other.BasePeriod != null &&
                     BasePeriod.SequenceEqual(other.BasePeriod)
-                ) && 
+                ) &&
                 (
                     AlternativeText == other.AlternativeText ||
                     AlternativeText != null &&
@@ -247,36 +249,36 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    
-                    hashCode = hashCode * 59 + Elimination.GetHashCode();
-                    if (EliminationValueCode != null)
+
+                hashCode = hashCode * 59 + Elimination.GetHashCode();
+                if (EliminationValueCode != null)
                     hashCode = hashCode * 59 + EliminationValueCode.GetHashCode();
-                    if (NoteMandatory != null)
+                if (NoteMandatory != null)
                     hashCode = hashCode * 59 + NoteMandatory.GetHashCode();
-                    if (CategoryNoteMandatory != null)
+                if (CategoryNoteMandatory != null)
                     hashCode = hashCode * 59 + CategoryNoteMandatory.GetHashCode();
-                    if (Refperiod != null)
+                if (Refperiod != null)
                     hashCode = hashCode * 59 + Refperiod.GetHashCode();
-                    if (Show != null)
+                if (Show != null)
                     hashCode = hashCode * 59 + Show.GetHashCode();
-                    if (Codelists != null)
+                if (Codelists != null)
                     hashCode = hashCode * 59 + Codelists.GetHashCode();
-                    if (MeasuringType != null)
+                if (MeasuringType != null)
                     hashCode = hashCode * 59 + MeasuringType.GetHashCode();
-                    if (PriceType != null)
+                if (PriceType != null)
                     hashCode = hashCode * 59 + PriceType.GetHashCode();
-                    if (Adjustment != null)
+                if (Adjustment != null)
                     hashCode = hashCode * 59 + Adjustment.GetHashCode();
-                    if (BasePeriod != null)
+                if (BasePeriod != null)
                     hashCode = hashCode * 59 + BasePeriod.GetHashCode();
-                    if (AlternativeText != null)
+                if (AlternativeText != null)
                     hashCode = hashCode * 59 + AlternativeText.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(ExtensionDimension left, ExtensionDimension right)
         {
@@ -288,7 +290,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

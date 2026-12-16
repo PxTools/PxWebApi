@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -31,27 +33,27 @@ namespace PxWeb.Api2.Server.Models
         /// </summary>
         /// <value>The language code (ISO 639) for this response</value>
         [Required]
-        [DataMember(Name="language", EmitDefaultValue=false)]
+        [DataMember(Name = "language", EmitDefaultValue = false)]
         public string Language { get; set; }
 
         /// <summary>
         /// Gets or Sets Tables
         /// </summary>
         [Required]
-        [DataMember(Name="tables", EmitDefaultValue=false)]
+        [DataMember(Name = "tables", EmitDefaultValue = false)]
         public List<Table> Tables { get; set; }
 
         /// <summary>
         /// Gets or Sets Page
         /// </summary>
         [Required]
-        [DataMember(Name="page", EmitDefaultValue=false)]
+        [DataMember(Name = "page", EmitDefaultValue = false)]
         public PageInfo Page { get; set; }
 
         /// <summary>
         /// Gets or Sets Links
         /// </summary>
-        [DataMember(Name="links", EmitDefaultValue=false)]
+        [DataMember(Name = "links", EmitDefaultValue = false)]
         public List<Link> Links { get; set; }
 
         /// <summary>
@@ -101,23 +103,23 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Language == other.Language ||
                     Language != null &&
                     Language.Equals(other.Language)
-                ) && 
+                ) &&
                 (
                     Tables == other.Tables ||
                     Tables != null &&
                     other.Tables != null &&
                     Tables.SequenceEqual(other.Tables)
-                ) && 
+                ) &&
                 (
                     Page == other.Page ||
                     Page != null &&
                     Page.Equals(other.Page)
-                ) && 
+                ) &&
                 (
                     Links == other.Links ||
                     Links != null &&
@@ -136,20 +138,20 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Language != null)
+                if (Language != null)
                     hashCode = hashCode * 59 + Language.GetHashCode();
-                    if (Tables != null)
+                if (Tables != null)
                     hashCode = hashCode * 59 + Tables.GetHashCode();
-                    if (Page != null)
+                if (Page != null)
                     hashCode = hashCode * 59 + Page.GetHashCode();
-                    if (Links != null)
+                if (Links != null)
                     hashCode = hashCode * 59 + Links.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(TablesResponse left, TablesResponse right)
         {
@@ -161,7 +163,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

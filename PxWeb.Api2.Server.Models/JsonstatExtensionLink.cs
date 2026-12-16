@@ -9,17 +9,19 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
     /// <summary>
     /// 
     /// </summary>
@@ -30,13 +32,13 @@ namespace PxWeb.Api2.Server.Models
         /// DeprecationWarning, please do not use items from describedby, use items from related instead
         /// </summary>
         /// <value>DeprecationWarning, please do not use items from describedby, use items from related instead</value>
-        [DataMember(Name="describedby", EmitDefaultValue=false)]
+        [DataMember(Name = "describedby", EmitDefaultValue = false)]
         public List<DimensionExtension> Describedby { get; set; }
 
         /// <summary>
         /// Gets or Sets Related
         /// </summary>
-        [DataMember(Name="related", EmitDefaultValue=false)]
+        [DataMember(Name = "related", EmitDefaultValue = false)]
         public List<RelatedLink> Related { get; set; }
 
         /// <summary>
@@ -84,13 +86,13 @@ namespace PxWeb.Api2.Server.Models
             if (other is null) return false;
             if (ReferenceEquals(this, other)) return true;
 
-            return 
+            return
                 (
                     Describedby == other.Describedby ||
                     Describedby != null &&
                     other.Describedby != null &&
                     Describedby.SequenceEqual(other.Describedby)
-                ) && 
+                ) &&
                 (
                     Related == other.Related ||
                     Related != null &&
@@ -109,16 +111,16 @@ namespace PxWeb.Api2.Server.Models
             {
                 var hashCode = 41;
                 // Suitable nullity checks etc, of course :)
-                    if (Describedby != null)
+                if (Describedby != null)
                     hashCode = hashCode * 59 + Describedby.GetHashCode();
-                    if (Related != null)
+                if (Related != null)
                     hashCode = hashCode * 59 + Related.GetHashCode();
                 return hashCode;
             }
         }
 
         #region Operators
-        #pragma warning disable 1591
+#pragma warning disable 1591
 
         public static bool operator ==(JsonstatExtensionLink left, JsonstatExtensionLink right)
         {
@@ -130,7 +132,7 @@ namespace PxWeb.Api2.Server.Models
             return !Equals(left, right);
         }
 
-        #pragma warning restore 1591
+#pragma warning restore 1591
         #endregion Operators
     }
 }

@@ -9,36 +9,38 @@
  */
 
 using System;
-using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Runtime.Serialization;
+using System.Text;
+
 using Newtonsoft.Json;
+
 using PxWeb.Api2.Server.Converters;
 
 namespace PxWeb.Api2.Server.Models
-{ 
+{
+    /// <summary>
+    /// Type of codelist
+    /// </summary>
+    /// <value>Type of codelist</value>
+    [TypeConverter(typeof(CustomEnumConverter<CodelistType>))]
+    [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public enum CodelistType
+    {
+
         /// <summary>
-        /// Type of codelist
+        /// Enum AggregationEnum for Aggregation
         /// </summary>
-        /// <value>Type of codelist</value>
-        [TypeConverter(typeof(CustomEnumConverter<CodelistType>))]
-        [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
-        public enum CodelistType
-        {
-            
-            /// <summary>
-            /// Enum AggregationEnum for Aggregation
-            /// </summary>
-            [EnumMember(Value = "Aggregation")]
-            AggregationEnum = 1,
-            
-            /// <summary>
-            /// Enum ValuesetEnum for Valueset
-            /// </summary>
-            [EnumMember(Value = "Valueset")]
-            ValuesetEnum = 2
-        }
+        [EnumMember(Value = "Aggregation")]
+        AggregationEnum = 1,
+
+        /// <summary>
+        /// Enum ValuesetEnum for Valueset
+        /// </summary>
+        [EnumMember(Value = "Valueset")]
+        ValuesetEnum = 2
+    }
 }

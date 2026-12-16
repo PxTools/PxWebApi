@@ -10,8 +10,10 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.OpenApi;
+
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace PxWeb.Api2.Server.Filters
@@ -36,7 +38,7 @@ namespace PxWeb.Api2.Server.Filters
                     .OfType<OpenApiParameter>()
                     .SingleOrDefault(p => p.Name == par.Name);
 
-               
+
                 var attributes = ((ControllerParameterDescriptor)par.ParameterDescriptor).ParameterInfo.CustomAttributes.ToList();
 
                 if (attributes.Any() && openapiParam != null)
