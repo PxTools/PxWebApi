@@ -70,44 +70,44 @@ namespace UnitTests.JsonStat2
         [TestMethod]
         public void Check_More_Root_Elements()
         {
-            Assert.AreEqual("2.0", (string) _jsonHalfYearStatistics["version"]);
-            Assert.AreEqual("dataset", (string) _jsonHalfYearStatistics["class"]);
-            Assert.AreEqual("Statistics Finland, wage and salary indices", (string) _jsonHalfYearStatistics["source"]);
+            Assert.AreEqual("2.0", (string)_jsonHalfYearStatistics["version"]);
+            Assert.AreEqual("dataset", (string)_jsonHalfYearStatistics["class"]);
+            Assert.AreEqual("Statistics Finland, wage and salary indices", (string)_jsonHalfYearStatistics["source"]);
         }
 
         [TestMethod]
         public void Check_Root_Extension_Px_Elements()
         {
-            Assert.AreEqual("statfin_ktps_pxt_111p", (string) _jsonHalfYearStatistics["extension"]["px"]["tableid"]);
+            Assert.AreEqual("statfin_ktps_pxt_111p", (string)_jsonHalfYearStatistics["extension"]["px"]["tableid"]);
             Assert.AreEqual(1, (int)_jsonHalfYearStatistics["extension"]["px"]["decimals"]);
-            Assert.AreEqual("False", (string) _jsonHalfYearStatistics["extension"]["px"]["official-statistics"]);
-            Assert.AreEqual("True", (string) _jsonHalfYearStatistics["extension"]["px"]["aggregallowed"]);
-            Assert.AreEqual("en", (string) _jsonHalfYearStatistics["extension"]["px"]["language"]);
-            Assert.AreEqual("Wage and salary indices by industry 2015=100", (string) _jsonHalfYearStatistics["extension"]["px"]["contents"]);
-            Assert.AreEqual("111p -- Wage and salary indices by industry semiannually (2015=100), 1995H1-2022H2", (string) _jsonHalfYearStatistics["extension"]["px"]["description"]);
-            Assert.AreEqual("False", (string) _jsonHalfYearStatistics["extension"]["px"]["descriptiondefault"]);
-            Assert.AreEqual("Toimiala", (string) _jsonHalfYearStatistics["extension"]["px"]["heading"][0]);
-            Assert.AreEqual("Tiedot", (string) _jsonHalfYearStatistics["extension"]["px"]["heading"][1]);
-            Assert.AreEqual("Puolivuosi", (string) _jsonHalfYearStatistics["extension"]["px"]["stub"][0]);
-            Assert.AreEqual("001_111p_2023m05", (string) _jsonHalfYearStatistics["extension"]["px"]["matrix"]);
-            Assert.AreEqual("KTPS", (string) _jsonHalfYearStatistics["extension"]["px"]["subject-code"]);
-            Assert.AreEqual("ktps", (string) _jsonHalfYearStatistics["extension"]["px"]["subject-area"]);
+            Assert.AreEqual("False", (string)_jsonHalfYearStatistics["extension"]["px"]["official-statistics"]);
+            Assert.AreEqual("True", (string)_jsonHalfYearStatistics["extension"]["px"]["aggregallowed"]);
+            Assert.AreEqual("en", (string)_jsonHalfYearStatistics["extension"]["px"]["language"]);
+            Assert.AreEqual("Wage and salary indices by industry 2015=100", (string)_jsonHalfYearStatistics["extension"]["px"]["contents"]);
+            Assert.AreEqual("111p -- Wage and salary indices by industry semiannually (2015=100), 1995H1-2022H2", (string)_jsonHalfYearStatistics["extension"]["px"]["description"]);
+            Assert.AreEqual("False", (string)_jsonHalfYearStatistics["extension"]["px"]["descriptiondefault"]);
+            Assert.AreEqual("Toimiala", (string)_jsonHalfYearStatistics["extension"]["px"]["heading"][0]);
+            Assert.AreEqual("Tiedot", (string)_jsonHalfYearStatistics["extension"]["px"]["heading"][1]);
+            Assert.AreEqual("Puolivuosi", (string)_jsonHalfYearStatistics["extension"]["px"]["stub"][0]);
+            Assert.AreEqual("001_111p_2023m05", (string)_jsonHalfYearStatistics["extension"]["px"]["matrix"]);
+            Assert.AreEqual("KTPS", (string)_jsonHalfYearStatistics["extension"]["px"]["subject-code"]);
+            Assert.AreEqual("ktps", (string)_jsonHalfYearStatistics["extension"]["px"]["subject-area"]);
         }
 
 
         [TestMethod]
         public void CheckIdArray()
         {
-            Assert.AreEqual("ContentsCode", (string) _jsonBE0101A1["id"][0]);
-            Assert.AreEqual("region", (string) _jsonBE0101A1["id"][1]);
-            Assert.AreEqual("marital status", (string) _jsonBE0101A1["id"][2]);
-            Assert.AreEqual("age", (string) _jsonBE0101A1["id"][3]);
-            Assert.AreEqual("sex", (string) _jsonBE0101A1["id"][4]);
-            Assert.AreEqual("period", (string) _jsonBE0101A1["id"][5]);
+            Assert.AreEqual("ContentsCode", (string)_jsonBE0101A1["id"][0]);
+            Assert.AreEqual("region", (string)_jsonBE0101A1["id"][1]);
+            Assert.AreEqual("marital status", (string)_jsonBE0101A1["id"][2]);
+            Assert.AreEqual("age", (string)_jsonBE0101A1["id"][3]);
+            Assert.AreEqual("sex", (string)_jsonBE0101A1["id"][4]);
+            Assert.AreEqual("period", (string)_jsonBE0101A1["id"][5]);
 
-            Assert.AreEqual("Statsbrgskap", (string) _jsonMultipleContent["id"][0]);
-            Assert.AreEqual("Tid", (string) _jsonMultipleContent["id"][1]);
-            Assert.AreEqual("ContentsCode", (string) _jsonMultipleContent["id"][2]);
+            Assert.AreEqual("Statsbrgskap", (string)_jsonMultipleContent["id"][0]);
+            Assert.AreEqual("Tid", (string)_jsonMultipleContent["id"][1]);
+            Assert.AreEqual("ContentsCode", (string)_jsonMultipleContent["id"][2]);
         }
 
         [TestMethod]
@@ -128,11 +128,11 @@ namespace UnitTests.JsonStat2
         [TestMethod]
         public void CheckRoleArray()
         {
-            Assert.AreEqual("period", (string) _jsonBE0101A1["role"]["time"][0]);
-            Assert.AreEqual("ContentsCode", (string) _jsonBE0101A1["role"]["metric"][0]);
+            Assert.AreEqual("period", (string)_jsonBE0101A1["role"]["time"][0]);
+            Assert.AreEqual("ContentsCode", (string)_jsonBE0101A1["role"]["metric"][0]);
 
-            Assert.AreEqual("Tid", (string) _jsonMultipleContent["role"]["time"][0]);
-            Assert.AreEqual("ContentsCode", (string) _jsonMultipleContent["role"]["metric"][0]);
+            Assert.AreEqual("Tid", (string)_jsonMultipleContent["role"]["time"][0]);
+            Assert.AreEqual("ContentsCode", (string)_jsonMultipleContent["role"]["metric"][0]);
         }
     }
 }
