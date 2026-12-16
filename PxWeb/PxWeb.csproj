@@ -55,7 +55,6 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="8.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="PCAxis.Menu.ConfigDatamodelMenu" Version="1.0.11" />
-    <PackageReference Include="PCAxis.Serializers" Version="1.12.4" />
     <PackageReference Include="PCAxis.Sql" Version="1.8.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="11.0.1" />
@@ -76,6 +75,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PCAxis.Serializers\PCAxis.Serializers.csproj" />
     <ProjectReference Include="..\Px.Abstractions\Px.Abstractions.csproj" />
     <ProjectReference Include="..\Px.Search.Lucene\Px.Search.Lucene.csproj" />
     <ProjectReference Include="..\Px.Search\Px.Search.csproj" />
