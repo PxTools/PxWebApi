@@ -5,22 +5,29 @@ on:
     types:
       - published
 
+permissions: {}
+
+concurrency:
+  group: release-assets-${{ github.event.release.tag_name }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # Required to upload the published release assets.
     strategy:
       matrix:
         arch: [win-x64]
     env:
       TAG_NAME: ${{ github.event.release.tag_name }}
+      RUNTIME: ${{ matrix.arch }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.TAG_NAME }}
+          persist-credentials: false
 
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -28,19 +35,19 @@ jobs:
           global-json-file: "./global.json"
 
       - name: Restore dependencies
-        run: dotnet restore --runtime ${{ matrix.arch }}
+        run: dotnet restore --runtime "$RUNTIME"
 
       - name: Build the application
-        run: dotnet build --no-restore --runtime ${{ matrix.arch }} PxWeb/PxWeb.csproj
+        run: dotnet build --no-restore --runtime "$RUNTIME" PxWeb/PxWeb.csproj
 
       - name: Publish the application
-        run: dotnet publish --runtime ${{ matrix.arch }} --output ./release PxWeb/PxWeb.csproj
+        run: dotnet publish --runtime "$RUNTIME" --output ./release PxWeb/PxWeb.csproj
 
       - name: Create zip file
-        run: zip -x release/wwwroot/Database/\* -r pxwebapi-${{ env.TAG_NAME }}-${{ matrix.arch }}.zip ./release
+        run: zip -x 'release/wwwroot/Database/*' -r "pxwebapi-${TAG_NAME}-${RUNTIME}.zip" ./release
 
       - name: Upload release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload ${{ env.TAG_NAME }} pxwebapi-${{ env.TAG_NAME }}-${{ matrix.arch }}.zip
+          gh release upload "$TAG_NAME" "pxwebapi-${TAG_NAME}-${RUNTIME}.zip"
