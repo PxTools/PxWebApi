@@ -32,12 +32,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="PxWeb.Api2.Server" Version="2.3.2" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Px.Abstractions\Px.Abstractions.csproj" />
+    <ProjectReference Include="..\PxWeb.Api2.Server\PxWeb.Api2.Server.csproj" />
     <ProjectReference Include="..\PxWeb\PxWeb.csproj" />
   </ItemGroup>
 

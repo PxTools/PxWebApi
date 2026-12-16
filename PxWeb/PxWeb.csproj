@@ -57,7 +57,6 @@
     <PackageReference Include="PCAxis.Menu.ConfigDatamodelMenu" Version="1.0.11" />
     <PackageReference Include="PCAxis.Serializers" Version="1.12.4" />
     <PackageReference Include="PCAxis.Sql" Version="1.8.1" />
-    <PackageReference Include="PxWeb.Api2.Server" Version="2.3.2" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.Newtonsoft" Version="11.0.1" />
@@ -80,6 +79,7 @@
     <ProjectReference Include="..\Px.Abstractions\Px.Abstractions.csproj" />
     <ProjectReference Include="..\Px.Search.Lucene\Px.Search.Lucene.csproj" />
     <ProjectReference Include="..\Px.Search\Px.Search.csproj" />
+    <ProjectReference Include="..\PxWeb.Api2.Server\PxWeb.Api2.Server.csproj" />
   </ItemGroup>
 
   <ItemGroup>

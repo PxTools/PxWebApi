@@ -35,11 +35,11 @@
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="PxWeb.Api2.Server" Version="2.3.2" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PxWeb.Api2.Server\PxWeb.Api2.Server.csproj" />
     <ProjectReference Include="..\PxWeb\PxWeb.csproj" />
   </ItemGroup>
 
