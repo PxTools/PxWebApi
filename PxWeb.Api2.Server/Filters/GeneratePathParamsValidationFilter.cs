@@ -11,7 +11,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc.Controllers;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace PxWeb.Api2.Server.Filters
@@ -32,15 +32,22 @@ namespace PxWeb.Api2.Server.Filters
 
             foreach (var par in pars)
             {
-                var openapiParam = operation.Parameters.SingleOrDefault(p => p.Name == par.Name);
+                var openapiParam = operation.Parameters?
+                    .OfType<OpenApiParameter>()
+                    .SingleOrDefault(p => p.Name == par.Name);
 
+               
                 var attributes = ((ControllerParameterDescriptor)par.ParameterDescriptor).ParameterInfo.CustomAttributes.ToList();
 
-                // See https://github.com/domaindrivendev/Swashbuckle.AspNetCore/issues/1147
-                // and https://mikeralphson.github.io/openapi/2017/03/15/openapi3.0.0-rc0
-                // Basically OpenAPI v3 body parameters are split out into RequestBody and the properties have moved to schema
                 if (attributes.Any() && openapiParam != null)
                 {
+                    var schema = openapiParam.Schema as OpenApiSchema;
+                    if (schema == null)
+                    {
+                        schema = new OpenApiSchema();
+                        openapiParam.Schema = schema;
+                    }
+
                     // Required - [Required]
                     var requiredAttr = attributes.FirstOrDefault(p => p.AttributeType == typeof(RequiredAttribute));
                     if (requiredAttr != null)
@@ -53,7 +60,7 @@ namespace PxWeb.Api2.Server.Filters
                     if (regexAttr != null)
                     {
                         var regex = (string)regexAttr.ConstructorArguments[0].Value;
-                        openapiParam.Schema.Pattern = regex;
+                        schema.Pattern = regex;
                     }
 
                     // String Length [StringLength]
@@ -82,12 +89,12 @@ namespace PxWeb.Api2.Server.Filters
 
                     if (minLength != null)
                     {
-                        openapiParam.Schema.MinLength = minLength;
+                        schema.MinLength = minLength;
                     }
 
                     if (maxLength != null)
                     {
-                        openapiParam.Schema.MaxLength = maxLength;
+                        schema.MaxLength = maxLength;
                     }
 
                     // Range [Range]
@@ -97,8 +104,8 @@ namespace PxWeb.Api2.Server.Filters
                         var rangeMin = (int)rangeAttr.ConstructorArguments[0].Value;
                         var rangeMax = (int)rangeAttr.ConstructorArguments[1].Value;
 
-                        openapiParam.Schema.MinLength = rangeMin;
-                        openapiParam.Schema.MaxLength = rangeMax;
+                        schema.MinLength = rangeMin;
+                        schema.MaxLength = rangeMax;
                     }
                 }
             }
