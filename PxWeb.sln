@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.1.32319.34
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PxWeb", "PxWeb\PxWeb.csproj", "{9800E2DD-D8BD-4D11-9907-A39FED4EDD0F}"
 EndProject
@@ -16,6 +16,14 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PxWebApi.BigTests", "PxWebApi.BigTests\PxWebApi.BigTests.csproj", "{E52A7944-28C6-4004-9282-1AE8BC539F8F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PxWebApi_Mvc.Tests", "PxWebApi_Mvc.Tests\PxWebApi_Mvc.Tests.csproj", "{DE680238-98E9-4FCE-9D55-9B849F893238}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PxWeb.Api2.Server", "PxWeb.Api2.Server\PxWeb.Api2.Server.csproj", "{29B39B1F-F596-8A6F-1666-91E299E1EA44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PxWeb.Api2.Server.Models", "PxWeb.Api2.Server.Models\PxWeb.Api2.Server.Models.csproj", "{50FECB59-268F-A169-FA30-7D4BCB70FC9B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCAxis.Serializers", "PCAxis.Serializers\PCAxis.Serializers.csproj", "{361740F0-0ECB-049B-BD8F-7F54CCB6D097}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTests", "UnitTests\UnitTests.csproj", "{6E2561A6-A9A0-8B76-749F-D9DB18D15A3F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -51,6 +59,22 @@ Global
 		{DE680238-98E9-4FCE-9D55-9B849F893238}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DE680238-98E9-4FCE-9D55-9B849F893238}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DE680238-98E9-4FCE-9D55-9B849F893238}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29B39B1F-F596-8A6F-1666-91E299E1EA44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29B39B1F-F596-8A6F-1666-91E299E1EA44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29B39B1F-F596-8A6F-1666-91E299E1EA44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29B39B1F-F596-8A6F-1666-91E299E1EA44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{50FECB59-268F-A169-FA30-7D4BCB70FC9B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50FECB59-268F-A169-FA30-7D4BCB70FC9B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50FECB59-268F-A169-FA30-7D4BCB70FC9B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50FECB59-268F-A169-FA30-7D4BCB70FC9B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{361740F0-0ECB-049B-BD8F-7F54CCB6D097}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{361740F0-0ECB-049B-BD8F-7F54CCB6D097}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{361740F0-0ECB-049B-BD8F-7F54CCB6D097}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{361740F0-0ECB-049B-BD8F-7F54CCB6D097}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E2561A6-A9A0-8B76-749F-D9DB18D15A3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E2561A6-A9A0-8B76-749F-D9DB18D15A3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E2561A6-A9A0-8B76-749F-D9DB18D15A3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E2561A6-A9A0-8B76-749F-D9DB18D15A3F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
