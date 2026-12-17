@@ -1,5 +1,4 @@
 {
-  "language": "en",
   "id": "TAB004",
   "label": "Total air emissions by sector, greenhouse gas, contents and year",
   "description": "",
@@ -47,5 +46,6 @@
       "hreflang": "en",
       "href": "/api/v2/tables/TAB004/data?lang=en&outputFormat=json-stat2"
     }
-  ]
+  ],
+  "language": "en"
 }
