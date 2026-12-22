@@ -15,6 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="log4net" Version="3.6.0" />
     <PackageReference Include="PCAxis.Core" Version="1.4.4" />
     <PackageReference Include="PCAxis.Menu" Version="1.0.6" />
   </ItemGroup>
