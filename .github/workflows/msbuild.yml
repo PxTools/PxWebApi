@@ -6,7 +6,11 @@ on:
       - main
   pull_request:
 
+permissions: {}
 
+concurrency:
+  group: msbuild-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -21,6 +25,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -37,7 +43,10 @@ jobs:
         run: dotnet format --severity error --no-restore --verify-no-changes --verbosity normal
 
       - name: Build the application
-        run: dotnet build --verbosity normal --no-restore --configuration ${{ matrix.configuration }}
+        shell: bash
+        env:
+          CONFIGURATION: ${{ matrix.configuration }}
+        run: dotnet build --verbosity normal --no-restore --configuration "$CONFIGURATION"
 
       - name: Execute unit tests
         run: dotnet test --verbosity normal
@@ -45,11 +54,12 @@ jobs:
   docker:
     permissions:
       contents: read
-      security-events: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - name: Set up Docker Buildx
