@@ -141,7 +141,7 @@ namespace Px.Search.Lucene
                     DefaultOperator = _defaultOperator
                 };
 
-                queries.Add(textParser.Parse(query), Occur.SHOULD);
+                queries.Add(textParser.Parse(QueryParser.Escape(query)), Occur.SHOULD);
             }
 
             string keywordValue = query.Trim().ToLowerInvariant();
