@@ -114,16 +114,19 @@ namespace PxWeb.Middleware
 
                 response = readResponse(httpContext).Result;
 
-                lock (_cacheLock)
+                if (response.ResponseCode >= 200 && response.ResponseCode < 300)
                 {
-                    CachedResponse? freshCached = cache.Get<CachedResponse>(key);
-                    if (freshCached is null)
+                    lock (_cacheLock)
                     {
-                        cache.Set(key, response, _cacheTime);
-                    }
-                    else
-                    {
-                        response = freshCached;
+                        CachedResponse? freshCached = cache.Get<CachedResponse>(key);
+                        if (freshCached is null)
+                        {
+                            cache.Set(key, response, _cacheTime);
+                        }
+                        else
+                        {
+                            response = freshCached;
+                        }
                     }
                 }
             }
